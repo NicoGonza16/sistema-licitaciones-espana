@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "`${fuente}:${idOrigen}`. Estable entre versiones"
+    },
+    "fuente": {
+      "type": "string",
+      "enum": [
+        "placsp_perfiles",
+        "placsp_agregadas",
+        "ted",
+        "boe",
+        "galicia",
+        "otra"
+      ]
+    },
+    "idOrigen": {
+      "type": "string",
+      "description": "Identificador en la fuente: id de la entrada ATOM, número de publicación de TED…"
+    },
+    "actualizada": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+      "description": "Fecha de esta versión en la fuente (updated del ATOM)"
+    },
+    "enlace": {
+      "description": "Enlace directo a la ficha pública",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expediente": {
+      "description": "Número de expediente. null solo cuando la fuente no lo trae, como los anuncios previos (PRE) de Navarra",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "PRE",
+        "PUB",
+        "EV",
+        "ADJ",
+        "RES",
+        "ANUL",
+        "desconocido"
+      ]
+    },
+    "organo": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "nif": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dir3": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jerarquia": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Unidades superiores, de la inmediata hacia arriba"
+        },
+        "perfilContratante": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "nombre",
+        "nif",
+        "dir3",
+        "jerarquia",
+        "perfilContratante"
+      ],
+      "additionalProperties": false
+    },
+    "tipoContrato": {
+      "description": "Etiqueta legible. Para filtrar, usa tipoContratoCodigo",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tipoContratoCodigo": {
+      "description": "Código de la fuente sin traducir (TypeCode en CODICE)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "procedimiento": {
+      "description": "Etiqueta legible. Para filtrar, usa procedimientoCodigo",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "procedimientoCodigo": {
+      "description": "Código de la fuente sin traducir (ProcedureCode en CODICE)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "importes": {
+      "type": "object",
+      "properties": {
+        "presupuestoSinIva": {
+          "description": "Presupuesto base de licitación sin IVA (TaxExclusiveAmount)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "presupuestoConIva": {
+          "description": "Presupuesto base de licitación con impuestos (TotalAmount): IVA, o IGIC en Canarias, o IPSI en Ceuta y Melilla",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "valorEstimado": {
+          "description": "Valor estimado del contrato, con prórrogas y modificaciones (EstimatedOverallContractAmount)",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "moneda": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "presupuestoSinIva",
+        "presupuestoConIva",
+        "valorEstimado",
+        "moneda"
+      ],
+      "additionalProperties": false
+    },
+    "cpv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "CPV del expediente y de todos sus lotes, sin repetir"
+    },
+    "lugar": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duracion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prorrogas": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plazo": {
+      "type": "object",
+      "properties": {
+        "fecha": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hora": {
+          "description": "HH:MM o HH:MM:SS, hora local del órgano",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "zonaHoraria": {
+          "description": "Zona IANA en la que se expresa el plazo. En la PLACSP es la hora de la Plataforma (peninsular, Europe/Madrid), también para los órganos de Canarias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "fecha",
+        "hora",
+        "zonaHoraria",
+        "texto"
+      ],
+      "additionalProperties": false
+    },
+    "presentacion": {
+      "description": "Electrónica, manual o ambas",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dondeSePresenta": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "criteriosFeed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "description": "Código del tipo de criterio en la fuente",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descripcion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "peso": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "tipo",
+          "descripcion",
+          "peso"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Criterios tal como vienen en el feed. Los buenos salen del pliego"
+    },
+    "lotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "presupuestoSinIva": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "presupuestoConIva": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cpv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "criterios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tipo": {
+                  "description": "Código del tipo de criterio en la fuente",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "descripcion": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "peso": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "tipo",
+                "descripcion",
+                "peso"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "titulo",
+          "presupuestoSinIva",
+          "presupuestoConIva",
+          "cpv",
+          "criterios"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "anuncios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "description": "DOC_CN (licitación), DOC_CD (pliegos), DOC_PIN (previo), DOC_CAN_ADJ (adjudicación)…"
+          },
+          "medio": {
+            "description": "Dónde se publicó: perfil del contratante, DOUE, BOE…",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tipo",
+          "medio",
+          "fecha"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "primeraPublicacion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Fecha del primer anuncio de licitación (DOC_CN en el perfil). Es la que cuenta como \"publicada el día X\""
+    },
+    "documentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "PCAP",
+              "PPT",
+              "anexo",
+              "general",
+              "otro"
+            ]
+          },
+          "nombre": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "tipo",
+          "nombre",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "retirada": {
+      "type": "boolean",
+      "description": "true si la fuente la retiró del feed (deleted-entry)"
+    }
+  },
+  "required": [
+    "id",
+    "fuente",
+    "idOrigen",
+    "actualizada",
+    "enlace",
+    "expediente",
+    "titulo",
+    "estado",
+    "organo",
+    "tipoContrato",
+    "tipoContratoCodigo",
+    "procedimiento",
+    "procedimientoCodigo",
+    "importes",
+    "cpv",
+    "lugar",
+    "duracion",
+    "prorrogas",
+    "plazo",
+    "presentacion",
+    "dondeSePresenta",
+    "criteriosFeed",
+    "lotes",
+    "anuncios",
+    "primeraPublicacion",
+    "documentos",
+    "retirada"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}

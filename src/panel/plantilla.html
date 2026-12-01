@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Radar de licitaciones</title>
+<style>
+:root{color-scheme:light dark;
+--fondo:#f4f5f7;--superficie:#fff;--superficie-2:#f8f9fb;--hover:#f1f3f6;--borde:#e1e4ea;--borde-fuerte:#c9ced8;
+--texto:#161a21;--suave:#566070;
+--acento:#1f4fb5;--acento-texto:#fff;--acento-hover:#1a4399;--acento-suave:#e9effb;--acento-borde:#c3d3f3;
+--ok:#166c46;--ok-suave:#e5f4ec;--ok-borde:#b7e0c8;
+--aviso:#8a5300;--aviso-suave:#fdf2de;--aviso-borde:#f0d29a;
+--peligro:#b42318;--peligro-suave:#fdecea;--peligro-borde:#f4c0ba;
+--neutro-suave:#eef0f3;--foco:#1f4fb5;
+--sombra-1:0 1px 2px rgba(16,24,40,.05);--sombra-2:0 16px 40px rgba(16,24,40,.2);
+--radio:10px;--lateral:248px;--alto-barra:60px}
+@media (prefers-color-scheme:dark){:root{
+--fondo:#0e1116;--superficie:#161a21;--superficie-2:#1b2029;--hover:#1f252f;--borde:#2a313c;--borde-fuerte:#3a4351;
+--texto:#e6e9ef;--suave:#a2abb9;
+--acento:#8ab4ff;--acento-texto:#0b1220;--acento-hover:#a6c5ff;--acento-suave:#1a2740;--acento-borde:#2c4470;
+--ok:#6dd3a0;--ok-suave:#122a1f;--ok-borde:#1f4d36;
+--aviso:#f1b65c;--aviso-suave:#2f240f;--aviso-borde:#5a4416;
+--peligro:#ff8e85;--peligro-suave:#36191a;--peligro-borde:#6b2b29;
+--neutro-suave:#222833;--foco:#8ab4ff;--sombra-1:none;--sombra-2:0 16px 40px rgba(0,0,0,.55)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+a{color:var(--acento);text-underline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--foco);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.3}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.saltar{position:absolute;left:12px;top:-80px;z-index:100;background:var(--acento);color:var(--acento-texto);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+.saltar:focus{top:12px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.num{font-variant-numeric:tabular-nums}
+.suave{color:var(--suave)}
+.ayuda{color:var(--suave);font-size:13.5px;margin:6px 0}
+.espaciador{flex:1 1 auto}
+.girando{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:girar .8s linear infinite;flex:none;vertical-align:-3px}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+/* ---------- estructura ---------- */
+.app{display:grid;grid-template-columns:var(--lateral) minmax(0,1fr);min-height:100vh}
+.lateral{position:sticky;top:0;height:100vh;overflow:auto;background:var(--superficie);border-right:1px solid var(--borde);display:flex;flex-direction:column;padding:14px 12px}
+.marca{display:flex;align-items:center;gap:10px;padding:2px 6px 18px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--acento);color:var(--acento-texto);display:grid;place-items:center;flex:none}
+.logo .ico{width:22px;height:22px}
+.marca-texto{min-width:0;flex:1}
+.marca-texto strong{display:block;font-size:15px;line-height:1.2}
+.marca-texto span{display:block;font-size:12.5px;color:var(--suave)}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--texto);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--hover)}
+.nav a[aria-current=page]{background:var(--acento-suave);color:var(--acento);font-weight:600}
+.nav .contador{margin-left:auto}
+.contador{display:inline-block;font-size:12px;font-weight:600;min-width:22px;padding:0 7px;border-radius:999px;background:var(--neutro-suave);color:var(--suave);text-align:center;font-variant-numeric:tabular-nums;line-height:20px}
+.contador.alerta{background:var(--peligro-suave);color:var(--peligro)}
+.lateral-pie{margin-top:auto;padding:14px 8px 2px;font-size:12.5px;color:var(--suave);border-top:1px solid var(--borde)}
+.lateral-pie p{margin:0 0 8px}
+.velo{position:fixed;inset:0;z-index:55;background:rgba(9,12,18,.45)}
+.contenido{min-width:0;display:flex;flex-direction:column;overflow-x:clip}
+.superior{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:10px 24px;min-height:var(--alto-barra);background:var(--superficie);border-bottom:1px solid var(--borde)}
+.marca-movil{font-weight:650}
+.jornada{display:flex;align-items:center;gap:8px}
+.jornada label,.jornada-etiqueta{font-size:13px;color:var(--suave);font-weight:500}
+.jornada-fija{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border:1px solid var(--borde);border-radius:8px;font-size:14px;font-weight:500}
+.datos-hora{display:flex;flex-direction:column;font-size:12.5px;color:var(--suave);line-height:1.35}
+.conexion{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--suave);padding:4px 11px;border:1px solid var(--borde);border-radius:999px;white-space:nowrap;background:var(--superficie-2)}
+.conexion .punto{width:8px;height:8px;border-radius:50%;background:currentColor}
+.conexion.conectado{color:var(--ok);border-color:var(--ok-borde);background:var(--ok-suave)}
+.conexion.caido{color:var(--peligro);border-color:var(--peligro-borde);background:var(--peligro-suave)}
+.conexion .ico{width:15px;height:15px}
+main{padding:24px;max-width:1480px;width:100%;margin:0 auto;outline:none}
+.solo-movil{display:none!important}
+.texto-corto{display:none}
+
+/* ---------- controles ---------- */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--borde-fuerte);border-radius:8px;background:var(--superficie);color:var(--texto);font-weight:550;font-size:14px;line-height:1.2;white-space:nowrap;text-decoration:none}
+.boton:hover{background:var(--hover)}
+.boton.primario{background:var(--acento);border-color:var(--acento);color:var(--acento-texto)}
+.boton.primario:hover{background:var(--acento-hover);border-color:var(--acento-hover)}
+.boton:disabled,.boton[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.boton.pequeno{min-height:30px;padding:0 10px;font-size:13px}
+.boton.icono{width:36px;padding:0}
+.boton.icono.pequeno{width:30px}
+.boton.fantasma{border-color:transparent;background:transparent}
+.boton.fantasma:hover{background:var(--hover)}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.control{height:36px;border:1px solid var(--borde-fuerte);border-radius:8px;background:var(--superficie);padding:0 10px;max-width:100%}
+select.control{padding-right:6px}
+.campo label{display:block;font-size:12.5px;color:var(--suave);margin-bottom:4px;font-weight:550}
+.campo .control{width:100%}
+
+/* ---------- vistas ---------- */
+.cabecera-vista{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.cabecera-vista h1{font-size:22px;margin:0;letter-spacing:-.01em;outline:none}
+.cabecera-vista p{margin:4px 0 0;color:var(--suave)}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra-1);min-width:0}
+.tarjeta-cab{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:13px 18px;border-bottom:1px solid var(--borde)}
+.tarjeta-cab h2{font-size:15px;margin:0;display:flex;align-items:center;gap:8px}
+.tarjeta-cab p{margin:0;color:var(--suave);font-size:13.5px;flex-basis:100%}
+.tarjeta-cuerpo{padding:16px 18px}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.pila{display:flex;flex-direction:column;gap:16px}
+.vacio{padding:34px 20px;text-align:center;color:var(--suave)}
+.vacio .ico{width:28px;height:28px;display:block;margin:0 auto 8px}
+.vacio strong{display:block;color:var(--texto);margin-bottom:4px}
+
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;padding:15px 16px;border:1px solid var(--borde);border-radius:var(--radio);background:var(--superficie);box-shadow:var(--sombra-1);color:inherit;min-width:0}
+.kpi:hover{border-color:var(--acento-borde);background:var(--superficie-2)}
+.kpi-ico{position:absolute;top:13px;right:13px;width:30px;height:30px;border-radius:8px;background:var(--acento-suave);color:var(--acento);display:grid;place-items:center}
+.kpi-etiqueta{font-size:13px;color:var(--suave);font-weight:550;padding-right:36px;line-height:1.3;min-height:34px}
+.kpi-valor{font-size:26px;font-weight:650;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-sub{font-size:12.5px;color:var(--suave)}
+.kpi-sub.peligro{color:var(--peligro);font-weight:550}
+
+/* cierran pronto */
+.lista-pronto{list-style:none;margin:0;padding:0}
+.lista-pronto li+li{border-top:1px solid var(--borde)}
+.item-pronto{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;padding:11px 18px;text-align:left;background:none;border:0;color:inherit}
+.item-pronto:hover{background:var(--hover)}
+.dias{display:grid;place-items:center;min-width:54px;padding:5px 6px;border-radius:8px;background:var(--neutro-suave);color:var(--suave);line-height:1.1;text-align:center}
+.dias strong{font-size:17px}
+.dias small{font-size:11px}
+.dias.peligro{background:var(--peligro-suave);color:var(--peligro)}
+.dias.aviso{background:var(--aviso-suave);color:var(--aviso)}
+.item-texto{min-width:0}
+.item-titulo{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-meta{display:block;font-size:13px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-fin{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--suave)}
+.pie-tarjeta{padding:10px 18px;border-top:1px solid var(--borde)}
+
+/* accesos rápidos */
+.accesos{display:flex;flex-direction:column}
+.acceso{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 18px;background:none;border:0;border-top:1px solid var(--borde);text-align:left;color:inherit;width:100%}
+.acceso:first-child{border-top:0}
+.acceso:hover{background:var(--hover)}
+.acceso-ico{width:32px;height:32px;border-radius:8px;background:var(--neutro-suave);color:var(--suave);display:grid;place-items:center}
+.acceso-nombre{display:block;font-weight:600}
+.acceso-desc{display:block;font-size:13px;color:var(--suave)}
+
+/* barras por plataforma */
+.barras{display:flex;flex-direction:column;gap:4px}
+.barra-fila{display:grid;grid-template-columns:minmax(110px,220px) minmax(60px,1fr) minmax(150px,auto);gap:14px;align-items:center;background:none;border:0;padding:6px 8px;border-radius:6px;text-align:left;color:inherit;width:100%}
+.barra-fila:hover{background:var(--hover)}
+.barra-nombre{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra-pista{position:relative;height:10px;background:var(--neutro-suave);border-radius:999px;overflow:hidden}
+.barra-total{position:absolute;inset:0 auto 0 0;background:var(--borde-fuerte);border-radius:999px}
+.barra-info{position:absolute;inset:0 auto 0 0;background:var(--acento);border-radius:999px}
+.barra-cifras{font-size:13.5px;white-space:nowrap;text-align:right}
+.leyenda{display:flex;gap:14px;font-size:12.5px;color:var(--suave)}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:3px;background:var(--borde-fuerte);display:inline-block}
+.leyenda i.info{background:var(--acento)}
+
+/* insignias y cajas */
+.insignias{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+.insignias.columna{flex-direction:column}
+.ins{display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.35;background:var(--neutro-suave);color:var(--suave)}
+.ins.acento{background:var(--acento-suave);color:var(--acento)}
+.ins.ok{background:var(--ok-suave);color:var(--ok)}
+.ins.aviso{background:var(--aviso-suave);color:var(--aviso)}
+.ins.peligro{background:var(--peligro-suave);color:var(--peligro)}
+.ins.borde{background:transparent;border:1px solid var(--borde-fuerte)}
+.ins .ico{width:13px;height:13px}
+.caja{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;border:1px solid var(--borde);background:var(--superficie-2);margin:0 0 14px}
+.caja>.ico,.caja>.girando{margin-top:2px}
+.caja-cuerpo{min-width:0;flex:1}
+.caja-cuerpo>:first-child{margin-top:0}
+.caja-cuerpo>:last-child{margin-bottom:0}
+.caja-cuerpo p{margin:4px 0}
+.caja ul,.caja ol{margin:6px 0 0;padding-left:20px}
+.caja li+li{margin-top:3px}
+.caja.ok{background:var(--ok-suave);border-color:var(--ok-borde)}
+.caja.ok>.ico{color:var(--ok)}
+.caja.aviso{background:var(--aviso-suave);border-color:var(--aviso-borde)}
+.caja.aviso>.ico{color:var(--aviso)}
+.caja.peligro{background:var(--peligro-suave);border-color:var(--peligro-borde)}
+.caja.peligro>.ico{color:var(--peligro)}
+.caja.info{background:var(--acento-suave);border-color:var(--acento-borde)}
+.caja.info>.ico{color:var(--acento)}
+.avisos{display:flex;flex-direction:column;gap:10px}
+.avisos:not(:empty){margin-bottom:16px}
+.aviso{margin:0;box-shadow:var(--sombra-1)}
+.aviso-titulo{font-weight:650;margin:0 0 2px!important}
+.aviso-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabla-desplazable{overflow-x:auto;max-width:100%}
+.tabla-simple{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.tabla-simple th,.tabla-simple td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--borde)}
+.tabla-simple thead th{font-size:12.5px;color:var(--suave);font-weight:600;white-space:nowrap}
+.tabla-simple tfoot th,.tabla-simple tfoot td{border-bottom:0;font-weight:600}
+.der{text-align:right!important}
+.error-texto{color:var(--peligro);font-size:13px;margin-top:2px}
+
+/* ---------- licitaciones ---------- */
+.vistas-rapidas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vista-rapida{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 6px 0 13px;border:1px solid var(--borde-fuerte);border-radius:999px;background:var(--superficie);font-size:14px;font-weight:550;color:var(--texto)}
+.vista-rapida:hover{border-color:var(--acento)}
+.vista-rapida[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:var(--acento-texto)}
+.vista-rapida[aria-pressed=true] .contador{background:rgba(255,255,255,.22);color:inherit}
+.herramientas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--borde)}
+.buscador{position:relative;flex:1 1 260px;max-width:440px}
+.buscador .ico{position:absolute;left:10px;top:9px;color:var(--suave);pointer-events:none}
+.buscador input{width:100%;padding-left:34px}
+.ordenar{display:flex;align-items:center;gap:8px}
+.ordenar label{font-size:13px;color:var(--suave);font-weight:550;white-space:nowrap}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 12px;padding:12px 14px;border-bottom:1px solid var(--borde);background:var(--superficie-2);align-items:end}
+.resultado-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-bottom:1px solid var(--borde);min-height:50px}
+.total{font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:2px;min-height:28px;padding:0 3px 0 10px;border-radius:999px;background:var(--acento-suave);color:var(--acento);border:1px solid var(--acento-borde);font-size:13px;font-weight:550}
+.chip button{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:none;color:inherit;padding:0}
+.chip button:hover{background:var(--acento-borde)}
+.chip .ico{width:14px;height:14px}
+.seleccion-info{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.estado-csv{font-size:13px;color:var(--ok)}
+.tabla-caja{overflow-x:auto}
+.tabla{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.tabla thead th{background:var(--superficie-2);text-align:left;font-weight:600;font-size:12.5px;color:var(--suave);padding:0;border-bottom:1px solid var(--borde);white-space:nowrap;vertical-align:middle}
+.tabla thead th.c-sel{padding:0 0 0 14px}
+.orden-boton{display:flex;align-items:center;gap:4px;width:100%;padding:10px 12px;background:none;border:0;font-weight:600;color:inherit;text-align:left;font-size:inherit}
+.orden-boton:hover{color:var(--texto)}
+.orden-boton .ico{width:14px;height:14px;opacity:.55}
+th[aria-sort] .orden-boton{color:var(--texto)}
+th[aria-sort] .orden-boton .ico{opacity:1;color:var(--acento)}
+.c-imp .orden-boton{justify-content:flex-end}
+.tabla td{padding:11px 12px;border-bottom:1px solid var(--borde);vertical-align:top;overflow-wrap:break-word}
+.tabla tbody tr{cursor:pointer}
+.tabla tbody tr:hover td{background:var(--hover)}
+.tabla tbody tr.marcada td{background:var(--acento-suave)}
+.tabla tbody tr.activa td:first-child{box-shadow:inset 3px 0 0 var(--acento)}
+.tabla tbody tr:last-child td{border-bottom:0}
+.tabla .c-sel{width:44px;padding-left:14px;padding-right:0}
+.tabla input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;accent-color:var(--acento);cursor:pointer}
+.tabla .c-exp{width:140px;font-size:13px;overflow-wrap:anywhere}
+.tabla .c-obj{width:32%}
+.tabla .c-org{width:17%}
+.tabla .c-pla{width:120px;font-size:13.5px}
+.tabla .c-imp{width:128px;text-align:right;white-space:nowrap}
+.tabla .c-cie{width:122px;white-space:nowrap}
+.tabla .c-est{width:168px;min-width:150px}
+.tabla .c-est .ins{white-space:nowrap}
+.abrir{display:block;background:none;border:0;padding:0;text-align:left;font-weight:600;color:var(--texto);line-height:1.4}
+.abrir:hover{color:var(--acento);text-decoration:underline;text-underline-offset:2px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sec{display:block;font-size:13px;color:var(--suave);line-height:1.4}
+.sec-org,.sec-pla,.sec-exp{display:none}
+.sec-pla::before,.sec-exp::before{content:" · "}
+.sec-est{display:none;margin-top:6px}
+.sub{display:block;font-size:12px;color:var(--suave)}
+.c-cie .ins{margin-top:4px}
+.mas{padding:12px 14px;text-align:center;border-top:1px solid var(--borde)}
+.mas:empty{display:none}
+.fila-vacia td{cursor:default}
+
+/* ---------- pendientes ---------- */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:16px;padding:0;list-style:none}
+.pasos li{padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--suave)}
+.pasos li+li{border-left:1px solid var(--borde)}
+.pasos b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--acento-suave);color:var(--acento);font-size:12.5px}
+.pasos strong{color:var(--texto);display:block}
+.grupo{margin-bottom:16px}
+.grupo-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--neutro-suave);color:var(--suave)}
+.grupo-ico.peligro{background:var(--peligro-suave);color:var(--peligro)}
+.grupo-ico.aviso{background:var(--aviso-suave);color:var(--aviso)}
+.pendientes-lista{list-style:none;margin:0;padding:0}
+.pendiente{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:14px 18px;border-top:1px solid var(--borde)}
+.pendiente:first-child{border-top:0}
+.pendiente .abrir{font-size:15px}
+.pendiente-detalle{font-size:13.5px;margin:6px 0 0}
+.pendiente-acciones{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;justify-content:flex-end;max-width:420px}
+.pendiente-resultado{grid-column:1/-1}
+.pendiente-resultado:empty{display:none}
+.lista-res{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.lista-res li{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+
+/* ---------- fuentes ---------- */
+.prosa h3{font-size:14.5px;margin:18px 0 6px}
+.prosa h3:first-child{margin-top:0}
+.prosa p,.prosa li{font-size:14px}
+.prosa p{margin:0 0 8px}
+.prosa ul{margin:0 0 8px;padding-left:20px}
+.hosts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;background:var(--neutro-suave);padding:1px 5px;border-radius:4px}
+
+/* ---------- ficha (panel lateral) ---------- */
+dialog.cajon{position:fixed;inset:0;margin:0 0 0 auto;width:min(840px,100%);max-width:100%;height:100%;max-height:100%;padding:0;border:0;border-left:1px solid var(--borde);background:var(--superficie);color:var(--texto);box-shadow:var(--sombra-2);overflow:hidden}
+dialog.cajon[open]{display:flex;flex-direction:column;animation:deslizar .22s cubic-bezier(.2,.8,.2,1)}
+dialog.cajon::backdrop{background:rgba(9,12,18,.42)}
+@keyframes deslizar{from{transform:translateX(48px);opacity:0}to{transform:none;opacity:1}}
+.cajon-cab{flex:none;padding:12px 22px 0;border-bottom:1px solid var(--borde);background:var(--superficie)}
+.cajon-barra{display:flex;align-items:center;gap:8px;min-height:36px}
+.cajon-exp{font-size:13px;font-weight:600;color:var(--suave);overflow-wrap:anywhere}
+.cajon-pos{font-size:12.5px;color:var(--suave);margin-left:auto;white-space:nowrap}
+.cajon-botones{display:flex;gap:2px}
+.cajon-cab h2{font-size:19px;margin:4px 0 2px;letter-spacing:-.01em;outline:none;overflow-wrap:anywhere}
+.cajon-organo{margin:0 0 10px;color:var(--suave);font-size:14px}
+.titulo-oficial{margin:2px 0 6px;color:var(--suave);font-size:13px;line-height:1.45}
+.titulo-oficial .clamp3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.titulo-oficial button{background:none;border:0;padding:0;color:var(--acento);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;border:1px solid var(--borde);border-radius:8px}
+.cifras>div{padding:8px 12px;min-width:0}
+.cifras>div+div{border-left:1px solid var(--borde)}
+.cifras dt{font-size:12px;color:var(--suave);font-weight:550}
+.cifras dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.cifras dd.ok{color:var(--ok)}.cifras dd.peligro{color:var(--peligro)}.cifras dd.aviso{color:var(--aviso)}
+.pestanas{display:flex;gap:2px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.pestana{display:inline-flex;align-items:center;gap:6px;padding:10px 12px 9px;background:none;border:0;border-bottom:2px solid transparent;font-weight:600;color:var(--suave);white-space:nowrap;font-size:14px}
+.pestana:hover{color:var(--texto)}
+.pestana[aria-selected=true]{color:var(--acento);border-bottom-color:var(--acento)}
+.pestana .contador{line-height:18px;font-size:11.5px}
+.cajon-cuerpo{flex:1;overflow:auto;padding:20px 22px 48px;overscroll-behavior:contain}
+.cajon-cuerpo [role=tabpanel]:focus-visible{outline-offset:4px}
+.cajon-cuerpo div[tabindex="-1"]:focus,.cajon-cuerpo p[tabindex="-1"]:focus{outline:none}
+.seccion{margin-bottom:22px}
+.seccion>h3{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.filas-dato{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);margin:0}
+.filas-dato>div{display:contents}
+.filas-dato dt,.filas-dato dd{padding:9px 0;border-top:1px solid var(--borde)}
+.filas-dato>div:first-child>dt,.filas-dato>div:first-child>dd{border-top:0;padding-top:0}
+.filas-dato dt{color:var(--suave);font-size:13.5px;padding-right:14px;font-weight:550}
+.filas-dato dd{margin:0;overflow-wrap:anywhere}
+.no-consta{color:var(--suave);font-style:italic}
+.bloque{border:1px solid var(--borde);border-radius:var(--radio);margin-top:16px}
+.bloque>h3{margin:0;padding:10px 16px;font-size:14.5px;background:var(--superficie-2);border-bottom:1px solid var(--borde);border-radius:var(--radio) var(--radio) 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bloque-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--acento);color:var(--acento-texto);font-size:12px;font-weight:700}
+.bloque-cuerpo{padding:14px 16px}
+.bloque-cuerpo>:first-child{margin-top:0}
+.bloque-cuerpo>:last-child{margin-bottom:0}
+.bloque h4{font-size:13.5px;margin:14px 0 6px;color:var(--suave)}
+.bloque ul{margin:0;padding-left:20px}
+.bloque li+li{margin-top:5px}
+.cita{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:0 7px;border-radius:6px;border:1px solid var(--borde-fuerte);background:var(--superficie);color:var(--suave);font-size:12px;font-weight:600;line-height:20px;white-space:nowrap;cursor:help;vertical-align:1px}
+.cita:hover,.cita:focus-visible{color:var(--acento);border-color:var(--acento)}
+.cita .ico{width:13px;height:13px}
+.cita-flotante{position:fixed;z-index:10;width:max-content;max-width:min(400px,calc(100vw - 16px));padding:10px 12px;border-radius:8px;background:var(--texto);color:var(--superficie);font-size:13px;line-height:1.45;box-shadow:var(--sombra-2)}
+.cita-flotante strong{display:block;font-size:12px;opacity:.8;margin-bottom:3px}
+.lista-docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.lista-docs li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--borde);border-radius:8px;flex-wrap:wrap}
+.lista-docs a{overflow-wrap:anywhere;font-weight:550}
+.lista-docs .ins{min-width:58px;justify-content:center}
+.lista-docs .doc-pag{margin-left:auto;font-size:13px;color:var(--suave)}
+.zona-archivos{position:relative;margin:4px 0 10px}
+.zona-archivos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.zona-etiqueta{display:flex;align-items:center;gap:12px;padding:16px;border:1.5px dashed var(--borde-fuerte);border-radius:var(--radio);background:var(--superficie-2);color:var(--texto)}
+.zona-etiqueta .ico{width:24px;height:24px;color:var(--acento)}
+.zona-archivos input:focus-visible+.zona-etiqueta{outline:2px solid var(--foco);outline-offset:2px}
+.zona-archivos.encima .zona-etiqueta,.zona-archivos:hover .zona-etiqueta{border-color:var(--acento);background:var(--acento-suave)}
+.archivo{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,260px);gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--borde)}
+.archivo-nombre{overflow-wrap:anywhere;font-weight:550;font-size:14px}
+.archivo-estado{grid-column:1/-1;font-size:13.5px;display:flex;gap:6px;align-items:flex-start}
+.archivo-estado:empty{display:none}
+.archivo-estado.ok{color:var(--ok)}.archivo-estado.peligro{color:var(--peligro)}
+.confirmacion{border:1px solid var(--acento-borde);background:var(--acento-suave);border-radius:var(--radio);padding:14px 16px}
+.confirmacion-pregunta{font-weight:650;font-size:15.5px;margin:0 0 8px;outline:none}
+.progreso{border:1px solid var(--borde);border-radius:var(--radio);padding:14px 16px;outline:none}
+.progreso-cab{display:flex;align-items:center;gap:10px}
+.reloj{margin-left:auto;font-weight:650;font-size:15px}
+.barra-indef{height:4px;border-radius:999px;background:var(--neutro-suave);overflow:hidden;margin:12px 0 6px}
+.barra-indef span{display:block;height:100%;width:35%;background:var(--acento);border-radius:999px;animation:indef 1.6s ease-in-out infinite}
+@keyframes indef{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.estado-op{display:flex;align-items:center;gap:10px;outline:none}
+.dudas{margin:0;padding-left:22px}
+.dudas li{padding:8px 0;border-bottom:1px solid var(--borde)}
+.dudas li:last-child{border-bottom:0}
+.enlace-externo{display:inline-flex;align-items:center;gap:6px;font-weight:550}
+.enlace-externo .ico{width:15px;height:15px}
+
+/* ---------- adaptable ---------- */
+@media (max-width:1439.98px){.tabla .c-org{display:none}.sec-org{display:inline}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1179.98px){:root{--lateral:224px}main{padding:18px}.superior{padding:10px 18px}.tabla .c-pla,.tabla .c-exp{display:none}.sec-pla,.sec-exp{display:inline}.rejilla{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.pasos li:nth-child(3){border-left:0}.pasos li:nth-child(n+3){border-top:1px solid var(--borde)}}
+@media (max-width:959.98px){.tabla .c-est{display:none}.sec-est{display:flex}.datos-hora .ultima{display:none}}
+@media (max-width:819.98px){
+.app{grid-template-columns:minmax(0,1fr)}
+.lateral{position:fixed;inset:0 auto 0 0;z-index:60;width:min(300px,86vw);height:100%;transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s;box-shadow:var(--sombra-2)}
+.lateral.abierta{transform:none;visibility:visible}
+.solo-movil{display:inline-flex!important}
+.superior{padding:8px 12px;gap:8px 10px}
+.superior .salto{flex-basis:100%;height:0;order:4}
+.jornada{order:5}.conexion{order:6}.datos-hora{order:7;margin-left:auto}
+main{padding:14px 12px}
+.cabecera-vista h1{font-size:20px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{padding:13px}
+.kpi-valor{font-size:22px}
+.herramientas{padding:10px}
+.buscador{flex-basis:100%;max-width:none}
+.filtros{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
+.tabla,.tabla tbody{display:block}
+.tabla thead{display:none}
+.tabla tbody tr{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"sel obj obj" "sel imp cie";gap:8px 10px;padding:13px 12px;border-bottom:1px solid var(--borde)}
+.tabla tbody tr:last-child{border-bottom:0}
+.tabla td{display:block;padding:0;border:0!important;background:none!important;box-shadow:none!important;width:auto!important}
+.tabla tbody tr.marcada{background:var(--acento-suave)}
+.tabla tbody tr.activa{box-shadow:inset 3px 0 0 var(--acento)}
+.tabla .c-sel{grid-area:sel}
+.tabla .c-obj{grid-area:obj}
+.tabla .c-imp{grid-area:imp;text-align:left}
+.tabla .c-cie{grid-area:cie;text-align:right}
+.tabla .c-org,.tabla .c-pla,.tabla .c-exp,.tabla .c-est{display:none!important}
+.tabla .c-imp,.tabla .c-cie{white-space:normal}
+.fila-vacia{display:block!important}
+.fila-vacia td{display:block}
+.pasos{grid-template-columns:minmax(0,1fr)}.pasos li{border-left:0!important;border-top:1px solid var(--borde)}.pasos li:first-child{border-top:0}
+.pendiente{grid-template-columns:minmax(0,1fr);padding:13px 14px}
+.pendiente-acciones{justify-content:flex-start;max-width:none}
+.barra-fila{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.barra-pista{grid-column:1/-1;grid-row:2}
+.tarjeta-cab,.tarjeta-cuerpo{padding-left:14px;padding-right:14px}
+.item-pronto,.acceso{padding-left:14px;padding-right:14px}
+.item-fin{display:none}
+dialog.cajon{width:100%;border-left:0}
+.cajon-cab{padding:8px 14px 0}
+.cajon-cuerpo{padding:16px 14px 40px}
+.cajon-cab h2{font-size:17px}
+}
+@media (max-width:599.98px){
+.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cifras>div:nth-child(3){border-left:0}
+.cifras>div:nth-child(n+3){border-top:1px solid var(--borde)}
+.filas-dato{grid-template-columns:minmax(0,1fr)}
+.filas-dato dd{border-top:0;padding-top:0}
+.filas-dato>div:first-child>dt{padding-top:0}
+.archivo{grid-template-columns:minmax(0,1fr)}
+.apilable thead{display:none}
+.apilable,.apilable tbody,.apilable tfoot,.apilable tr,.apilable td,.apilable tfoot th{display:block}
+.apilable tr{padding:8px 0;border-bottom:1px solid var(--borde)}
+.apilable td,.apilable tfoot th{border:0;padding:3px 0}
+.apilable td[data-et]::before{content:attr(data-et);display:block;font-size:12px;color:var(--suave);font-weight:600}
+.apilable .der{text-align:left!important}
+.texto-largo{display:none}.texto-corto{display:inline}
+.datos-hora{display:none}
+}
+@media (max-width:419.98px){.marca-movil{display:none!important}.filtros{grid-template-columns:minmax(0,1fr)}.kpi-valor{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}.girando{animation:none;border-right-color:currentColor;opacity:.5}}
+@media print{.lateral,.superior,.herramientas,.filtros,.vistas-rapidas{display:none!important}.app{display:block}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6.2-6.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-resumen" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-pendientes" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-fuentes" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-actualizar" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/></symbol>
+  <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 20V8"/><path d="m7 13 5-5 5 5"/><path d="M4 4h16"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 24 24"><path d="M11 3.5 12.9 8.6 18 10.5l-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-orden" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a7 7 0 1 0 0 11"/><path d="M4 10h9.5M4 14h9.5"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-carpeta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+</svg>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<div class="app">
+  <nav class="lateral" id="lateral" aria-label="Secciones del panel">
+    <div class="marca">
+      <span class="logo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-radar"></use></svg></span>
+      <span class="marca-texto"><strong>Radar de licitaciones</strong><span>Impulsax</span></span>
+      <button type="button" class="boton icono fantasma solo-movil" data-accion="menu-cerrar" aria-label="Cerrar el menú"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"></use></svg></button>
+    </div>
+    <ul class="nav" id="nav">
+      <li><a href="#ver=resumen" data-accion="ir" data-ver="resumen"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-resumen"></use></svg><span>Resumen</span></a></li>
+      <li><a href="#ver=licitaciones" data-accion="ir" data-ver="licitaciones"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lista"></use></svg><span>Licitaciones</span><span class="contador" id="nav-n-licitaciones"></span></a></li>
+      <li><a href="#ver=pendientes" data-accion="ir" data-ver="pendientes"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pendientes"></use></svg><span>Pendientes</span><span class="contador" id="nav-n-pendientes"></span></a></li>
+      <li><a href="#ver=fuentes" data-accion="ir" data-ver="fuentes"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuentes"></use></svg><span>Fuentes</span></a></li>
+    </ul>
+    <div class="lateral-pie" id="lateral-pie"></div>
+  </nav>
+  <div class="velo" id="velo" data-accion="menu-cerrar" hidden></div>
+  <div class="contenido" id="contenido">
+    <header class="superior">
+      <button type="button" class="boton icono fantasma solo-movil" id="abrir-menu" data-accion="menu-abrir" aria-label="Abrir el menú" aria-controls="lateral" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg></button>
+      <span class="marca-movil solo-movil">Radar de licitaciones</span>
+      <div class="jornada" id="jornada"></div>
+      <div class="datos-hora" id="datos-hora"></div>
+      <span class="espaciador"></span>
+      <span class="conexion" id="conexion" role="status"></span>
+      <button type="button" class="boton primario" id="buscar-nuevas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-buscar"></use></svg><span class="texto-largo">Buscar licitaciones nuevas</span><span class="texto-corto">Buscar nuevas</span></button>
+      <span class="salto" aria-hidden="true"></span>
+    </header>
+    <main id="principal" tabindex="-1">
+      <div class="avisos" id="avisos" aria-live="polite"></div>
+
+      <section id="vista-resumen" aria-labelledby="h-resumen">
+        <div class="cabecera-vista"><div><h1 id="h-resumen" tabindex="-1">Resumen de la jornada</h1><p id="sub-resumen"></p></div></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="rejilla">
+          <section class="tarjeta" aria-labelledby="h-pronto">
+            <div class="tarjeta-cab"><h2 id="h-pronto">Cierran pronto</h2><button type="button" class="boton pequeno fantasma" data-accion="ir" data-ver="licitaciones" data-f="tema=informatica&amp;plazo=abiertas">Ver todas<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-der"></use></svg></button>
+              <p>Informática con plazo abierto, de la que cierra antes a la que cierra después.</p></div>
+            <ul class="lista-pronto" id="pronto"></ul>
+          </section>
+          <section class="tarjeta" aria-labelledby="h-accesos">
+            <div class="tarjeta-cab"><h2 id="h-accesos">Accesos rápidos</h2></div>
+            <div class="accesos" id="accesos"></div>
+          </section>
+        </div>
+        <section class="tarjeta" aria-labelledby="h-plataformas">
+          <div class="tarjeta-cab"><h2 id="h-plataformas">Licitaciones por plataforma</h2><span class="leyenda" aria-hidden="true"><span><i></i>Todas</span><span><i class="info"></i>Informática</span></span></div>
+          <div class="tarjeta-cuerpo"><div class="barras" id="barras"></div></div>
+        </section>
+      </section>
+
+      <section id="vista-licitaciones" aria-labelledby="h-licitaciones" hidden>
+        <div class="cabecera-vista"><div><h1 id="h-licitaciones" tabindex="-1">Licitaciones</h1><p id="sub-licitaciones">Pulsa en una licitación para ver su ficha.</p></div></div>
+        <div class="vistas-rapidas" id="vistas" role="group" aria-label="Vistas rápidas"></div>
+        <div class="tarjeta">
+          <div class="herramientas">
+            <div class="buscador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-buscar"></use></svg><label class="sr" for="f-texto">Buscar por objeto, órgano o expediente</label><input id="f-texto" class="control" type="search" placeholder="Buscar por objeto, órgano o expediente" autocomplete="off"></div>
+            <button type="button" class="boton" id="alternar-filtros" aria-expanded="true" aria-controls="filtros"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-filtro"></use></svg>Filtros <span class="contador" id="n-filtros" hidden></span></button>
+            <div class="ordenar"><label for="orden">Ordenar por</label><select id="orden" class="control"></select></div>
+            <span class="espaciador"></span>
+            <button type="button" class="boton" id="csv"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-descargar"></use></svg><span id="csv-texto">Descargar lista (Excel)</span></button>
+          </div>
+          <div class="filtros" id="filtros">
+            <div class="campo"><label for="f-tema">Tema</label>
+              <select id="f-tema" class="control"><option value="informatica">Informática (filtro automático)</option><option value="todas">Todas</option></select></div>
+            <div class="campo"><label for="f-revision">Revisión de Impulsax</label>
+              <select id="f-revision" class="control"><option value="todas">Todas</option><option value="principal">Encajan</option><option value="frontera">Casos frontera</option><option value="revisadas">Encajan o frontera</option><option value="sin">Sin revisar</option></select></div>
+            <div class="campo"><label for="f-importe">Importe máximo sin IVA</label>
+              <select id="f-importe" class="control"><option value="">Sin límite</option><option value="15000">Hasta 15.000 €</option><option value="40000">Hasta 40.000 €</option><option value="70000">Hasta 70.000 €</option><option value="100000">Hasta 100.000 €</option><option value="250000">Hasta 250.000 €</option></select></div>
+            <div class="campo"><label for="f-plataforma">Plataforma</label><select id="f-plataforma" class="control"><option value="">Todas</option></select></div>
+            <div class="campo"><label for="f-plazo">Plazo</label>
+              <select id="f-plazo" class="control"><option value="todas">Todas</option><option value="abiertas">Solo con plazo abierto</option><option value="7">Cierran en 7 días o menos</option></select></div>
+            <div class="campo"><label for="f-ficha">Ficha del pliego</label>
+              <select id="f-ficha" class="control"><option value="todas">Todas</option><option value="con">Con ficha</option><option value="sin">Sin ficha o incompleta (falta descargar)</option></select></div>
+            <div class="campo"><button type="button" class="boton" data-accion="quitar-filtros" style="width:100%">Quitar filtros</button></div>
+          </div>
+          <div class="resultado-barra">
+            <span class="total" id="total" aria-live="polite"></span>
+            <span class="chips" id="chips"></span>
+            <span class="espaciador"></span>
+            <span class="estado-csv" id="estado-csv" aria-live="polite"></span>
+            <span class="seleccion-info" id="seleccion-info"></span>
+          </div>
+          <div class="tabla-caja">
+            <table class="tabla" id="tabla">
+              <caption class="sr">Licitaciones de la jornada. Pulsa en el objeto de una licitación para abrir su ficha.</caption>
+              <thead><tr>
+                <th class="c-sel" scope="col"><input type="checkbox" id="sel-todas" aria-label="Seleccionar todas las licitaciones de la lista"></th>
+                <th class="c-exp" scope="col" data-orden="expediente"><button type="button" class="orden-boton">Expediente</button></th>
+                <th class="c-obj" scope="col" data-orden="objeto"><button type="button" class="orden-boton">Objeto</button></th>
+                <th class="c-org" scope="col" data-orden="organo"><button type="button" class="orden-boton">Órgano</button></th>
+                <th class="c-pla" scope="col" data-orden="plataforma"><button type="button" class="orden-boton">Plataforma</button></th>
+                <th class="c-imp" scope="col" data-orden="importe"><button type="button" class="orden-boton">Importe</button></th>
+                <th class="c-cie" scope="col" data-orden="cierre"><button type="button" class="orden-boton">Cierre</button></th>
+                <th class="c-est" scope="col" data-orden="estado"><button type="button" class="orden-boton">Estado</button></th>
+              </tr></thead>
+              <tbody id="filas"></tbody>
+            </table>
+          </div>
+          <div class="mas" id="mas"></div>
+        </div>
+      </section>
+
+      <section id="vista-pendientes" aria-labelledby="h-pendientes" hidden>
+        <div class="cabecera-vista">
+          <div><h1 id="h-pendientes" tabindex="-1">Pendientes</h1><p>Lo que falta para tener la ficha del pliego de cada licitación seleccionada.</p></div>
+          <button type="button" class="boton primario" id="buscar-descargas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-carpeta"></use></svg>Buscar pliegos en Descargas</button>
+        </div>
+        <div id="resultado-bandeja" aria-live="polite"></div>
+        <ol class="pasos tarjeta" aria-label="Cómo incorporar los pliegos">
+          <li><b>1</b><span><strong>Descarga los pliegos</strong>Abre el PCAP y el PPT con los enlaces de cada licitación. Se guardan en Descargas.</span></li>
+          <li><b>2</b><span><strong>Busca en Descargas</strong>Pulsa «Buscar pliegos en Descargas»: el programa los reconoce por el número de expediente.</span></li>
+          <li><b>3</b><span><strong>Agrega lo que falte</strong>Si alguno no se reconoce, súbelo con «Agregar PDF» en la ficha de la licitación.</span></li>
+          <li><b>4</b><span><strong>Analiza con IA</strong>Con los PDF en el sistema, «Analizar con IA» prepara la ficha con la cita de cada dato.</span></li>
+        </ol>
+        <div id="pendientes-grupos"></div>
+      </section>
+
+      <section id="vista-fuentes" aria-labelledby="h-fuentes" hidden>
+        <div class="cabecera-vista"><div><h1 id="h-fuentes" tabindex="-1">Fuentes</h1><p>De dónde salen las licitaciones y qué plataformas permiten descargar los pliegos automáticamente.</p></div></div>
+        <div class="rejilla">
+          <div class="pila">
+            <section class="tarjeta" aria-labelledby="h-plataformas-fuentes">
+              <div class="tarjeta-cab"><h2 id="h-plataformas-fuentes">Plataformas de la jornada</h2></div>
+              <div id="tabla-fuentes"></div>
+            </section>
+            <section class="tarjeta" aria-labelledby="h-ultima-busqueda">
+              <div class="tarjeta-cab"><h2 id="h-ultima-busqueda">Última búsqueda de licitaciones nuevas</h2></div>
+              <div class="tarjeta-cuerpo" id="ultima-busqueda"></div>
+            </section>
+          </div>
+          <div class="pila">
+            <section class="tarjeta" aria-labelledby="h-como">
+              <div class="tarjeta-cab"><h2 id="h-como">Cómo se obtienen los datos</h2></div>
+              <div class="tarjeta-cuerpo prosa" id="como-fuentes"></div>
+            </section>
+            <section class="tarjeta" aria-labelledby="h-ia">
+              <div class="tarjeta-cab"><h2 id="h-ia">Lectura de pliegos con IA</h2></div>
+              <div class="tarjeta-cuerpo" id="estado-ia"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog class="cajon" id="ficha" aria-labelledby="ficha-titulo"></dialog>
+
+<script id="datos" type="application/json">/*__DATOS__*/</script>
+<script>
+(() => {
+  'use strict';
+  const { meta, registros } = JSON.parse(document.getElementById('datos').textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  registros.forEach((r, i) => { r._i = i; });
+  const porId = new Map(registros.map((r) => [r.id, r]));
+
+  // ---------- formatos ----------
+  const nf = (o) => new Intl.NumberFormat('es-ES', { useGrouping: 'always', ...o });
+  const NF2 = nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const NF0 = nf({ maximumFractionDigits: 0 });
+  const euros = (n) => (n == null ? 'sin dato' : NF2.format(n) + ' €');
+  const eurosCorto = (n) => (n >= 1e6 ? nf({ maximumFractionDigits: 2 }).format(n / 1e6) + ' M€' : NF0.format(n) + ' €');
+  const entero = (n) => NF0.format(n ?? 0);
+  const usd = (n) => (n == null ? '?' : n > 0 && n < 0.01 ? 'menos de 0,01' : NF2.format(n));
+  const pct = (a, b) => (b ? Math.round((a * 100) / b) : 0) + ' %';
+  const plural = (n, uno, varios) => `${entero(n)} ${n === 1 ? uno : varios}`;
+  const fecha = (iso) => { if (!iso) return 'sin fecha'; const [a, m, d] = iso.split('-'); return `${+d}/${+m}/${a}`; };
+  const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const fechaLarga = (iso) => (iso ? mayuscula(new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) : 'sin fecha');
+  const fechaJornada = (iso) => `${mayuscula(new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', ''))} ${fecha(iso)}`;
+  const fechaHora = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.toLocaleDateString('es-ES')}, ${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`; };
+  const horaDe = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); };
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const diasHasta = (iso) => (iso ? Math.round((new Date(iso + 'T00:00:00') - hoy) / 864e5) : null);
+  const hostDe = (u) => { try { return new URL(u).host; } catch { return ''; } };
+
+  const icono = (n, clase = '') => `<svg class="ico${clase ? ' ' + clase : ''}" aria-hidden="true" focusable="false"><use href="#i-${n}"></use></svg>`;
+  const GIRANDO = '<span class="girando" aria-hidden="true"></span>';
+  const ICONO_CAJA = { ok: 'ok', aviso: 'alerta', peligro: 'error', info: 'info', neutro: 'info' };
+  const caja = (tipo, html, ico) => `<div class="caja ${tipo}">${ico === false ? '' : icono(ico ?? ICONO_CAJA[tipo])}<div class="caja-cuerpo">${html}</div></div>`;
+  const vacio = (ico, titulo, texto = '') => `<div class="vacio">${icono(ico)}<strong>${titulo}</strong>${texto}</div>`;
+  const externo = (url, texto, clase = 'enlace-externo') => `<a class="${clase}" href="${esc(url)}" target="_blank" rel="noopener">${texto}${icono('externo')}<span class="sr"> (se abre en una pestaña nueva)</span></a>`;
+
+  const SERVIDOR = Boolean(meta.conServidor);
+  const BUSQUEDA = SERVIDOR && Array.isArray(meta.jornadas);
+  const IA = SERVIDOR && meta.ia ? meta.ia : null;
+  const AUTO = meta.descargaAutomatica ?? [];
+  const PAGINA = 100;
+
+  const DOC = { PCAP: 'PCAP', PPT: 'PPT', cuadro_resumen: 'cuadro resumen del PCAP', anexo: 'anexo', otro: 'otro documento' };
+  const DOC_CORTO = { PCAP: 'PCAP', PPT: 'PPT', cuadro_resumen: 'Cuadro resumen', anexo: 'Anexo', otro: 'Otro' };
+  const DOC_PUBLICADO = { PCAP: 'PCAP', PPT: 'PPT', anexo: 'Anexo', general: 'General', otro: 'Otro' };
+  const ESTADO_LIC = { PRE: 'Anuncio previo', PUB: 'En plazo', EV: 'Pendiente de adjudicación', ADJ: 'Adjudicada', RES: 'Resuelta', ANUL: 'Anulada', desconocido: 'Estado desconocido' };
+
+  // ---------- filtros y vistas rápidas (también en la dirección: #...) ----------
+  const BASE = { texto: '', tema: 'todas', revision: 'todas', importe: '', plataforma: '', plazo: 'todas', ficha: 'todas' };
+  const VISTAS = [
+    { id: 'reto', nombre: 'Lo que pide el reto', desc: 'Las que encajan con Impulsax según la revisión.', ico: 'estrella', f: { revision: 'principal' } },
+    { id: 'pliegos', nombre: 'Pliegos por descargar', desc: 'Seleccionadas a las que les falta algún pliego.', ico: 'descargar', f: { revision: 'revisadas', ficha: 'sin' } },
+    { id: 'pronto', nombre: 'Informática que cierra en 7 días', desc: 'Informática con cierre en los próximos 7 días.', ico: 'reloj', f: { tema: 'informatica', plazo: '7' } },
+    { id: 'informatica', nombre: 'Toda la informática', desc: 'Todo lo que el filtro automático da como informática.', ico: 'filtro', f: { tema: 'informatica' } },
+    { id: 'todo', nombre: 'Todo el día', desc: 'Todas las licitaciones publicadas en la jornada.', ico: 'lista', f: {} },
+  ];
+  const CAMPOS = ['texto', 'tema', 'revision', 'importe', 'plataforma', 'plazo', 'ficha'];
+  const NOMBRE_CAMPO = { texto: 'Búsqueda', tema: 'Tema', revision: 'Revisión', importe: 'Importe', plataforma: 'Plataforma', plazo: 'Plazo', ficha: 'Ficha' };
+  const control = (c) => $('f-' + c);
+  const INICIAL = { ...BASE, ...VISTAS[0].f };
+
+  for (const p of [...new Set(registros.map((r) => r.plataforma))].sort()) {
+    const n = registros.filter((r) => r.plataforma === p).length;
+    $('f-plataforma').insertAdjacentHTML('beforeend', `<option value="${esc(p)}">${esc(p)} (${n})</option>`);
+  }
+
+  function filtros() { return Object.fromEntries(CAMPOS.map((c) => [c, control(c).value])); }
+  function ponerFiltros(f) {
+    for (const c of CAMPOS) {
+      const v = String(f[c] ?? BASE[c]);
+      control(c).value = v;
+      if (control(c).value !== v) control(c).value = BASE[c];
+    }
+  }
+
+  /** Ficha hecha, pero sin baremo: falta un documento del pliego (cuadro de características, carátula…). */
+  const incompleta = (r) => r.ficha && r.ficha.ficha.baremo.criterios.length === 0;
+
+  function pasa(r, f) {
+    if (f.texto) {
+      const t = f.texto.toLowerCase();
+      if (![r.titulo, r.organo, r.expediente, r.administracion].some((x) => (x ?? '').toLowerCase().includes(t))) return false;
+    }
+    if (f.tema === 'informatica' && !r.informatica.pasa && !r.revision) return false;
+    if (f.revision === 'principal' && r.revision?.nivel !== 'principal') return false;
+    if (f.revision === 'frontera' && r.revision?.nivel !== 'frontera') return false;
+    if (f.revision === 'revisadas' && !r.revision) return false;
+    if (f.revision === 'sin' && r.revision) return false;
+    if (f.importe && !(r.importeSinIva != null && r.importeSinIva < Number(f.importe))) return false;
+    if (f.plataforma && r.plataforma !== f.plataforma) return false;
+    const dias = diasHasta(r.cierre.fecha);
+    if (f.plazo === 'abiertas' && !(dias != null && dias >= 0)) return false;
+    if (f.plazo === '7' && !(dias != null && dias >= 0 && dias <= 7)) return false;
+    if (f.ficha === 'con' && !r.ficha) return false;
+    if (f.ficha === 'sin' && ((r.ficha && !incompleta(r)) || r.revision?.pliegosNoDisponibles || (!r.ficha && r.pliegosRecibidos?.length))) return false;
+    return true;
+  }
+  const cuenta = (f) => registros.filter((r) => pasa(r, { ...BASE, ...f })).length;
+
+  // ---------- estados ----------
+  function plazo(r) {
+    const d = diasHasta(r.cierre.fecha);
+    if (d == null) return { d, texto: 'Sin fecha de cierre', clase: 'neutro' };
+    if (d < 0) return { d, texto: 'Plazo cerrado', clase: 'neutro' };
+    if (d === 0) return { d, texto: r.cierre.hora ? `Cierra hoy a las ${r.cierre.hora}` : 'Cierra hoy', clase: 'peligro' };
+    if (d === 1) return { d, texto: 'Cierra mañana', clase: 'peligro' };
+    return { d, texto: `Quedan ${d} días`, clase: d <= 3 ? 'peligro' : d <= 7 ? 'aviso' : 'neutro' };
+  }
+
+  /** Situación de los pliegos y de la ficha, tal como se muestra en la lista. */
+  function estadoPliego(r) {
+    const nd = r.revision?.pliegosNoDisponibles;
+    if (r.ficha) {
+      if (r.ficha.validacion.errores.length) return { clave: 'errores', corto: 'Ficha con errores', clase: 'peligro', rango: 0 };
+      if (!incompleta(r)) return { clave: 'lista', corto: 'Ficha lista', clase: 'ok', rango: 4 };
+      return nd ? { clave: 'incompleta-nd', corto: 'Ficha incompleta', clase: 'neutro', rango: 5 } : { clave: 'incompleta', corto: 'Faltan documentos', clase: 'peligro', rango: 2 };
+    }
+    if (r.pliegosRecibidos?.length) return { clave: 'recibidos', corto: 'PDF recibidos', clase: 'aviso', rango: 3 };
+    if (nd) return { clave: 'nd', corto: 'Sin pliegos publicados', clase: 'neutro', rango: 5 };
+    if (r.revision) return { clave: 'descargar', corto: 'Pliegos por descargar', clase: 'peligro', rango: 1 };
+    return null;
+  }
+  /** Estado de revisión de la ficha: pendiente, validada, incompleta o con errores. */
+  function estadoRevision(r) {
+    if (!r.ficha) return { texto: 'Pendiente', clase: 'neutro' };
+    if (r.ficha.validacion.errores.length) return { texto: 'Con errores', clase: 'peligro' };
+    if (incompleta(r)) return { texto: 'Incompleta', clase: 'aviso' };
+    return { texto: 'Validada', clase: 'ok' };
+  }
+  function insigniaNivel(r) {
+    if (r.revision?.nivel === 'principal') return `<span class="ins acento">${icono('estrella')}Encaja</span>`;
+    if (r.revision?.nivel === 'frontera') return '<span class="ins aviso">Caso frontera</span>';
+    if (r.informatica.pasa) return '<span class="ins borde">Informática</span>';
+    return '';
+  }
+  const insigniaEstadoLic = (r) => (r.estado && r.estado !== 'PUB' ? `<span class="ins ${r.estado === 'ANUL' ? 'peligro' : 'neutro'}">${esc(ESTADO_LIC[r.estado] ?? r.estado)}</span>` : '');
+  function insignias(r) {
+    const e = estadoPliego(r);
+    return `${insigniaNivel(r)}${e ? `<span class="ins ${e.clase}">${e.corto}</span>` : ''}${insigniaEstadoLic(r)}`;
+  }
+  const descargable = (r) => r.documentos.some((d) => AUTO.includes(hostDe(d.url)));
+
+  // ---------- orden ----------
+  const ORDENES = [
+    ['cierre-asc', 'Cierre: el más próximo primero'], ['cierre-desc', 'Cierre: el más lejano primero'],
+    ['importe-asc', 'Importe: de menor a mayor'], ['importe-desc', 'Importe: de mayor a menor'],
+    ['estado-asc', 'Estado: seleccionadas primero'], ['estado-desc', 'Estado: seleccionadas al final'],
+    ['expediente-asc', 'Expediente (A-Z)'], ['expediente-desc', 'Expediente (Z-A)'],
+    ['objeto-asc', 'Objeto (A-Z)'], ['objeto-desc', 'Objeto (Z-A)'],
+    ['organo-asc', 'Órgano (A-Z)'], ['organo-desc', 'Órgano (Z-A)'],
+    ['plataforma-asc', 'Plataforma (A-Z)'], ['plataforma-desc', 'Plataforma (Z-A)'],
+  ];
+  $('orden').innerHTML = ORDENES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  const comparaTexto = new Intl.Collator('es', { sensitivity: 'base', numeric: true }).compare;
+  const claveCierre = (r) => (r.cierre.fecha ? r.cierre.fecha + (r.cierre.hora ?? '') : null);
+  const rango = (r) => (r.revision?.nivel === 'principal' ? 0 : r.revision ? 10 : r.informatica.pasa ? 20 : 30) + (estadoPliego(r)?.rango ?? 6);
+  const VALOR = { cierre: claveCierre, importe: (r) => r.importeSinIva, estado: rango, expediente: (r) => r.expediente, objeto: (r) => r.titulo, organo: (r) => r.organo, plataforma: (r) => r.plataforma };
+  const TEXTO = new Set(['expediente', 'objeto', 'organo', 'plataforma']);
+  const simple = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
+  const desempate = (a, b) => simple(claveCierre(a) ?? '9999', claveCierre(b) ?? '9999') || comparaTexto(a.titulo, b.titulo);
+  function ordenar(lista, orden = estado.orden) {
+    const [campo, dir] = orden.split('-');
+    const v = VALOR[campo] ?? VALOR.cierre, s = dir === 'desc' ? -1 : 1;
+    return lista.sort((a, b) => {
+      const x = v(a), y = v(b);
+      if (x == null || y == null) return x == null && y == null ? desempate(a, b) : x == null ? 1 : -1;
+      const c = TEXTO.has(campo) ? comparaTexto(x, y) : simple(x, y);
+      return c ? s * c : desempate(a, b);
+    });
+  }
+
+  // ---------- estado de la página ----------
+  const estado = { ver: 'resumen', orden: 'cierre-asc', limite: PAGINA, filtrosAbiertos: !matchMedia('(max-width: 819.98px)').matches };
+  let actuales = [];
+  const seleccion = new Set();
+  const listas = {};
+  let fichaAbierta = null, pestana = 'resumen', contexto = [];
+
+  // ---------- lista de licitaciones ----------
+  function fila(r, i) {
+    const p = plazo(r);
+    const clases = [seleccion.has(r.id) ? 'marcada' : '', fichaAbierta === r ? 'activa' : ''].join(' ').trim();
+    return `<tr data-i="${i}"${clases ? ` class="${clases}"` : ''}>
+      <td class="c-sel"><input type="checkbox" class="sel" data-i="${i}"${seleccion.has(r.id) ? ' checked' : ''} aria-label="Seleccionar ${esc(r.expediente ?? r.titulo.slice(0, 60))}"></td>
+      <td class="c-exp num">${esc(r.expediente ?? 'Sin número')}</td>
+      <td class="c-obj"><button type="button" class="abrir" data-i="${i}"><span class="clamp">${esc(r.titulo)}</span></button><span class="sec"><span class="sec-org">${esc(r.organo)}</span><span class="sec-pla">${esc(r.plataforma)}</span><span class="sec-exp">Exp. ${esc(r.expediente ?? 'sin número')}</span></span><span class="sec-est insignias">${insignias(r)}</span></td>
+      <td class="c-org"><span class="clamp">${esc(r.organo)}</span></td>
+      <td class="c-pla">${esc(r.plataforma)}</td>
+      <td class="c-imp num">${euros(r.importeSinIva)}<span class="sub">sin IVA</span></td>
+      <td class="c-cie"><span class="num">${fecha(r.cierre.fecha)}</span>${r.cierre.hora ? ` <span class="suave num">${esc(r.cierre.hora)}</span>` : ''}<br><span class="ins ${p.clase}">${p.texto}</span></td>
+      <td class="c-est"><div class="insignias columna">${insignias(r)}</div></td></tr>`;
+  }
+
+  function pintarLicitaciones() {
+    const f = filtros();
+    actuales = ordenar(registros.filter((r) => pasa(r, f)));
+    listas.actuales = actuales;
+    const visibles = actuales.slice(0, estado.limite);
+    $('total').textContent = `${plural(actuales.length, 'licitación', 'licitaciones')}${actuales.length > visibles.length ? ` (se muestran ${entero(visibles.length)})` : ''}`;
+    $('filas').innerHTML = visibles.length
+      ? visibles.map(fila).join('')
+      : `<tr class="fila-vacia"><td colspan="8">${vacio('buscar', 'Ninguna licitación cumple estos filtros', '<p>Prueba a quitar alguno o elige otra vista rápida.</p><button type="button" class="boton" data-accion="quitar-filtros">Quitar filtros</button>')}</td></tr>`;
+    const resto = actuales.length - visibles.length;
+    $('mas').innerHTML = resto > 0 ? `<button type="button" class="boton" id="ver-mas">Mostrar ${entero(Math.min(PAGINA, resto))} más (quedan ${entero(resto)})</button>` : '';
+    // vistas rápidas, filtros activos y orden
+    const activa = VISTAS.find((v) => CAMPOS.every((c) => (v.f[c] ?? BASE[c]) === f[c]));
+    for (const b of document.querySelectorAll('.vista-rapida')) b.setAttribute('aria-pressed', String(b.dataset.vista === activa?.id));
+    const activos = CAMPOS.filter((c) => f[c] !== BASE[c]);
+    $('n-filtros').textContent = activos.length;
+    $('n-filtros').hidden = !activos.length;
+    $('chips').innerHTML = activos.map((c) => {
+      const valor = c === 'texto' ? `«${esc(f.texto)}»` : esc(control(c).selectedOptions[0]?.textContent.replace(/\s*\(\d+\)$/, '') ?? f[c]);
+      return `<span class="chip">${NOMBRE_CAMPO[c]}: ${valor}<button type="button" data-accion="quitar-filtro" data-campo="${c}" aria-label="Quitar el filtro ${NOMBRE_CAMPO[c]}">${icono('cerrar')}</button></span>`;
+    }).join('');
+    $('orden').value = estado.orden;
+    const [campo, dir] = estado.orden.split('-');
+    for (const th of document.querySelectorAll('#tabla th[data-orden]')) {
+      const b = th.querySelector('button');
+      const esta = th.dataset.orden === campo;
+      if (esta) th.setAttribute('aria-sort', dir === 'desc' ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
+      b.innerHTML = `${b.textContent}${icono(esta ? (dir === 'desc' ? 'abajo' : 'arriba') : 'orden')}`;
+    }
+    $('filtros').hidden = !estado.filtrosAbiertos;
+    $('alternar-filtros').setAttribute('aria-expanded', String(estado.filtrosAbiertos));
+    pintarSeleccion();
+  }
+
+  function pintarSeleccion() {
+    const n = seleccion.size;
+    const enLista = actuales.filter((r) => seleccion.has(r.id)).length;
+    const todas = $('sel-todas');
+    todas.checked = actuales.length > 0 && enLista === actuales.length;
+    todas.indeterminate = enLista > 0 && enLista < actuales.length;
+    $('seleccion-info').innerHTML = n ? `<span>${plural(n, 'seleccionada', 'seleccionadas')}</span><button type="button" class="boton pequeno fantasma" data-accion="quitar-seleccion">Quitar selección</button>` : '';
+    $('csv-texto').textContent = n ? `Descargar selección (Excel)` : 'Descargar lista (Excel)';
+    for (const tr of $('filas').querySelectorAll('tr[data-i]')) {
+      const r = actuales[+tr.dataset.i];
+      tr.classList.toggle('marcada', seleccion.has(r.id));
+      tr.classList.toggle('activa', fichaAbierta === r);
+      tr.querySelector('.sel').checked = seleccion.has(r.id);
+    }
+  }
+
+  // ---------- exportar (CSV con ; y BOM, se abre en Excel) ----------
+  function csv() {
+    const filas = seleccion.size ? ordenar(registros.filter((r) => seleccion.has(r.id))) : actuales;
+    const col = ['Expediente', 'Título', 'Órgano', 'Plataforma', 'Presupuesto sin IVA', 'Cierre', 'Hora', 'Días restantes', 'Revisión', 'Ficha del pliego', 'Estado', 'Enlace'];
+    const num = (n) => (n == null ? '' : String(n).replace('.', ','));
+    const celda = (v) => { let s = String(v ?? ''); if (/^[=+@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const datos = filas.map((r) => {
+      const d = diasHasta(r.cierre.fecha);
+      return [r.expediente ?? '', r.titulo, r.organo, r.plataforma, num(r.importeSinIva), r.cierre.fecha ? fecha(r.cierre.fecha) : '', r.cierre.hora ?? '', d ?? '',
+        r.revision ? (r.revision.nivel === 'principal' ? 'Encaja' : 'Frontera') : '', estadoPliego(r)?.corto ?? '', ESTADO_LIC[r.estado] ?? r.estado ?? '', r.enlace ?? ''];
+    });
+    const texto = [col, ...datos].map((f) => f.map(celda).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texto], { type: 'text/csv;charset=utf-8' }));
+    a.download = `licitaciones-${meta.fecha}${seleccion.size ? '-seleccion' : ''}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $('estado-csv').textContent = `Descargado: ${plural(filas.length, 'fila', 'filas')}`;
+    setTimeout(() => { $('estado-csv').textContent = ''; }, 5000);
+  }
+
+  // ---------- resumen ----------
+  const seleccionadas = registros.filter((r) => r.revision);
+  const fParam = (f) => esc(new URLSearchParams(f).toString());
+
+  function gruposPendientes() {
+    return [
+      { id: 'descargar', titulo: 'Pliegos por descargar', ico: 'descargar', clase: 'peligro', pestana: 'pliegos', boton: 'Abrir',
+        desc: 'Licitaciones seleccionadas de las que todavía no hay ningún PDF en el sistema.',
+        lista: registros.filter((r) => r.revision && !r.ficha && !r.pliegosRecibidos?.length && !r.revision.pliegosNoDisponibles) },
+      { id: 'falta', titulo: 'Falta un documento del pliego', ico: 'documento', clase: 'aviso', pestana: 'pliegos', boton: 'Agregar el documento',
+        desc: 'Ya hay ficha, pero el pliego remite el baremo u otros datos a un documento aparte (cuadro de características, carátula…) que hay que agregar.',
+        lista: registros.filter((r) => r.ficha && incompleta(r) && !r.revision?.pliegosNoDisponibles) },
+      { id: 'recibidos', titulo: 'PDF recibidos: ficha pendiente', ico: 'ia', clase: 'aviso', pestana: 'pliegos', boton: 'Abrir para analizar',
+        desc: 'Los PDF ya están en el sistema. Falta analizarlos para preparar la ficha.',
+        lista: registros.filter((r) => !r.ficha && r.pliegosRecibidos?.length) },
+      { id: 'errores', titulo: 'Fichas con errores de validación', ico: 'alerta', clase: 'peligro', pestana: 'ficha', boton: 'Revisar la ficha',
+        desc: 'Algún dato de la ficha no coincide con el pliego o con el anuncio. Revísalas antes de usarlas.',
+        lista: registros.filter((r) => r.ficha?.validacion.errores.length) },
+      { id: 'nd', titulo: 'Sin pliegos publicados', ico: 'info', clase: 'neutro', pestana: 'resumen', boton: 'Ver detalle', informativo: true,
+        desc: 'La plataforma no publica alguno de los documentos. De momento no hay nada que hacer; conviene volver a mirarlo más adelante.',
+        lista: registros.filter((r) => r.revision?.pliegosNoDisponibles) },
+    ];
+  }
+  const nPendientes = () => new Set(gruposPendientes().filter((g) => !g.informativo).flatMap((g) => g.lista.map((r) => r.id))).size;
+
+  function pintarResumen() {
+    const principales = seleccionadas.filter((r) => r.revision.nivel === 'principal').length;
+    const info = cuenta({ tema: 'informatica' });
+    const pronto = registros.filter((r) => pasa(r, { ...BASE, tema: 'informatica', plazo: '7' }));
+    const urgentes = pronto.filter((r) => diasHasta(r.cierre.fecha) <= 3).length;
+    const conFicha = registros.filter((r) => r.ficha);
+    const listasOk = conFicha.filter((r) => !r.ficha.validacion.errores.length && !incompleta(r)).length;
+    const conErrores = conFicha.filter((r) => r.ficha.validacion.errores.length).length;
+    const importe = seleccionadas.reduce((s, r) => s + (r.importeSinIva ?? 0), 0);
+    const sinImporte = seleccionadas.filter((r) => r.importeSinIva == null).length;
+    const publicadas = registros.filter((r) => r.publicada === meta.fecha).length;
+    const nPlataformas = new Set(registros.map((r) => r.plataforma)).size;
+    const K = [
+      { et: 'Publicadas en la jornada', valor: entero(publicadas), sub: `en ${plural(nPlataformas, 'plataforma', 'plataformas')}${registros.length > publicadas ? ` · ${entero(registros.length - publicadas)} de otros días` : ''}`, ico: 'lista', f: {} },
+      { et: 'De informática', valor: entero(info), sub: `${pct(info, registros.length)} del total`, ico: 'filtro', f: { tema: 'informatica' } },
+      { et: 'Seleccionadas', valor: entero(seleccionadas.length), sub: `${entero(principales)} encajan · ${entero(seleccionadas.length - principales)} frontera`, ico: 'estrella', f: { revision: 'revisadas' } },
+      { et: 'Fichas listas', valor: entero(listasOk), sub: conErrores ? `${plural(conErrores, 'ficha', 'fichas')} con errores` : `de ${plural(seleccionadas.length, 'seleccionada', 'seleccionadas')}`, claseSub: conErrores ? 'peligro' : '', ico: 'documento', f: { ficha: 'con' } },
+      { et: 'Cierran en 7 días', valor: entero(pronto.length), sub: urgentes ? `${entero(urgentes)} en 3 días o menos` : 'de informática', claseSub: urgentes ? 'peligro' : '', ico: 'reloj', f: { tema: 'informatica', plazo: '7' } },
+      { et: 'Importe de las seleccionadas', valor: eurosCorto(importe), sub: `sin IVA${sinImporte ? ` · ${entero(sinImporte)} sin importe` : ''}`, ico: 'euro', f: { revision: 'revisadas' }, orden: 'importe-desc' },
+    ];
+    $('kpis').innerHTML = K.map((k) => `<button type="button" class="kpi" data-accion="ir" data-ver="licitaciones" data-f="${fParam(k.f)}"${k.orden ? ` data-orden="${k.orden}"` : ''}>
+      <span class="kpi-ico">${icono(k.ico)}</span><span class="kpi-etiqueta">${k.et}</span><span class="kpi-valor">${k.valor}</span>
+      <span class="kpi-sub ${k.claseSub ?? ''}">${k.sub}</span><span class="sr">. Ver en la lista</span></button>`).join('');
+
+    const prox = ordenar(registros.filter((r) => pasa(r, { ...BASE, tema: 'informatica', plazo: 'abiertas' })), 'cierre-asc');
+    listas.pronto = prox.slice(0, 8);
+    $('pronto').innerHTML = listas.pronto.length ? listas.pronto.map((r) => {
+      const p = plazo(r);
+      return `<li><button type="button" class="item-pronto" data-accion="abrir" data-r="${r._i}" data-lista="pronto">
+        <span class="dias ${p.clase}"><span class="sr">${esc(p.texto)}. </span><strong class="num" aria-hidden="true">${p.d === 0 ? 'Hoy' : p.d}</strong>${p.d === 0 ? '' : `<small aria-hidden="true">${p.d === 1 ? 'día' : 'días'}</small>`}</span>
+        <span class="item-texto"><span class="item-titulo">${esc(r.titulo)}</span><span class="item-meta">${esc(r.organo)} · ${euros(r.importeSinIva)}</span></span>
+        <span class="item-fin">${insigniaNivel(r)}<span class="num">${fecha(r.cierre.fecha)}${r.cierre.hora ? ' ' + esc(r.cierre.hora) : ''}</span></span></button></li>`;
+    }).join('') : `<li>${vacio('reloj', 'Nada con plazo abierto', '<p>No hay licitaciones de informática con el plazo abierto en esta jornada.</p>')}</li>`;
+    $('pronto').closest('section').querySelector('.pie-tarjeta')?.remove();
+    if (prox.length > listas.pronto.length) $('pronto').insertAdjacentHTML('afterend', `<div class="pie-tarjeta"><button type="button" class="boton pequeno fantasma" data-accion="ir" data-ver="licitaciones" data-f="tema=informatica&amp;plazo=abiertas">Ver las ${entero(prox.length)} con plazo abierto${icono('der')}</button></div>`);
+
+    const nPend = nPendientes();
+    $('accesos').innerHTML = VISTAS.map((v) => `<button type="button" class="acceso" data-accion="ir" data-ver="licitaciones" data-f="${fParam(v.f)}">
+        <span class="acceso-ico">${icono(v.ico)}</span><span><span class="acceso-nombre">${esc(v.nombre)}</span><span class="acceso-desc">${esc(v.desc)}</span></span><span class="contador">${entero(cuenta(v.f))}</span></button>`).join('')
+      + `<button type="button" class="acceso" data-accion="ir" data-ver="pendientes"><span class="acceso-ico">${icono('pendientes')}</span><span><span class="acceso-nombre">Pendientes</span><span class="acceso-desc">Pliegos por descargar, PDF sin analizar y fichas con errores.</span></span><span class="contador${nPend ? ' alerta' : ''}">${entero(nPend)}</span></button>`;
+
+    const grupos = new Map();
+    for (const r of registros) {
+      const g = grupos.get(r.plataforma) ?? { total: 0, info: 0 };
+      g.total++;
+      if (r.informatica.pasa || r.revision) g.info++;
+      grupos.set(r.plataforma, g);
+    }
+    const orden = [...grupos].sort((a, b) => b[1].total - a[1].total);
+    const max = Math.max(1, ...orden.map(([, g]) => g.total));
+    $('barras').innerHTML = orden.map(([p, g]) => `<button type="button" class="barra-fila" data-accion="ir" data-ver="licitaciones" data-f="${fParam({ plataforma: p })}">
+      <span class="barra-nombre">${esc(p)}</span>
+      <span class="barra-pista" aria-hidden="true"><span class="barra-total" style="width:${((g.total / max) * 100).toFixed(1)}%"></span><span class="barra-info" style="width:${((g.info / max) * 100).toFixed(1)}%"></span></span>
+      <span class="barra-cifras num"><strong>${entero(g.total)}</strong> <span class="suave">· ${entero(g.info)} de informática</span></span></button>`).join('');
+  }
+
+  // ---------- pendientes ----------
+  function pintarPendientes() {
+    const grupos = gruposPendientes();
+    const n = nPendientes();
+    $('nav-n-pendientes').textContent = entero(n);
+    $('nav-n-pendientes').className = 'contador' + (n ? ' alerta' : '');
+    const conAlgo = grupos.filter((g) => g.lista.length);
+    const html = conAlgo.map((g) => {
+      listas['pend-' + g.id] = g.lista;
+      return `<section class="tarjeta grupo" aria-labelledby="h-pend-${g.id}">
+        <div class="tarjeta-cab"><h2 id="h-pend-${g.id}"><span class="grupo-ico ${g.clase}">${icono(g.ico)}</span>${g.titulo} <span class="contador">${entero(g.lista.length)}</span></h2><p>${g.desc}</p></div>
+        <ul class="pendientes-lista">${g.lista.map((r) => itemPendiente(r, g)).join('')}</ul></section>`;
+    }).join('');
+    $('pendientes-grupos').innerHTML = (n ? '' : caja('ok', '<p class="aviso-titulo">No hay nada pendiente</p><p>Todas las licitaciones seleccionadas tienen sus pliegos y su ficha sin errores.</p>')) + html;
+  }
+
+  function itemPendiente(r, g) {
+    const p = plazo(r);
+    const docs = r.documentos.filter((d) => d.tipo === 'PCAP' || d.tipo === 'PPT');
+    let detalle = '', acciones = '';
+    if (g.id === 'descargar') {
+      detalle = docs.length ? 'Descarga el PCAP y el PPT con estos enlaces.' : 'El anuncio no trae los pliegos: búscalos en la ficha oficial.';
+      acciones += docs.map((d) => externo(d.url, `${icono('documento')}${esc(d.tipo)}`, 'boton pequeno')).join('');
+      if (!docs.length && r.enlace) acciones += externo(r.enlace, 'Ficha oficial', 'boton pequeno');
+      if (SERVIDOR && descargable(r)) acciones += `<button type="button" class="boton pequeno" data-accion="descargar" data-r="${r._i}" data-destino="pend-res-${g.id}-${r._i}">${icono('descargar')}Descargar automáticamente</button>`;
+    } else if (g.id === 'falta') {
+      detalle = 'Falta el documento con el baremo (cuadro de características o carátula). Descárgalo de la ficha oficial y agrégalo.';
+      if (r.enlace) acciones += externo(r.enlace, 'Ficha oficial', 'boton pequeno');
+    } else if (g.id === 'recibidos') {
+      detalle = `Recibidos: ${r.pliegosRecibidos.map((d) => `${esc(DOC_CORTO[d.tipo] ?? d.tipo)} (${plural(d.paginas, 'página', 'páginas')})`).join(', ')}.`;
+    } else if (g.id === 'errores') {
+      const e = r.ficha.validacion.errores;
+      detalle = `<span style="color:var(--peligro)">${esc(e[0])}</span>${e.length > 1 ? ` <span class="suave">(y ${plural(e.length - 1, 'error más', 'errores más')})</span>` : ''}`;
+    } else {
+      detalle = esc(r.revision.pliegosNoDisponibles);
+    }
+    acciones += `<button type="button" class="boton pequeno${g.informativo ? '' : ' primario'}" data-accion="abrir" data-r="${r._i}" data-lista="pend-${g.id}" data-pestana="${g.pestana}">${g.boton}</button>`;
+    return `<li class="pendiente">
+      <div><button type="button" class="abrir" data-accion="abrir" data-r="${r._i}" data-lista="pend-${g.id}" data-pestana="${g.pestana}"><span class="clamp">${esc(r.titulo)}</span></button>
+        <span class="sec" style="margin-top:2px">${r.expediente ? 'Exp. ' + esc(r.expediente) + ' · ' : ''}${esc(r.organo)} · ${euros(r.importeSinIva)}</span>
+        <div class="insignias" style="margin-top:6px"><span class="ins ${p.clase}">${p.texto}</span>${insigniaNivel(r)}</div>
+        <p class="pendiente-detalle">${detalle}</p></div>
+      <div class="pendiente-acciones">${acciones}</div>
+      <div class="pendiente-resultado" id="pend-res-${g.id}-${r._i}" aria-live="polite"></div></li>`;
+  }
+
+  // ---------- fuentes ----------
+  function pintarFuentes() {
+    const grupos = new Map();
+    for (const r of registros) {
+      const g = grupos.get(r.plataforma) ?? { total: 0, info: 0, conEnlaces: 0, hosts: new Set() };
+      g.total++;
+      if (r.informatica.pasa || r.revision) g.info++;
+      if (r.documentos.length) g.conEnlaces++;
+      for (const d of r.documentos) g.hosts.add(hostDe(d.url));
+      grupos.set(r.plataforma, g);
+    }
+    const filas = [...grupos].sort((a, b) => b[1].total - a[1].total).map(([p, g]) => {
+      const auto = [...g.hosts].some((h) => AUTO.includes(h));
+      const descarga = auto ? `<span class="ins ok">${icono('ok')}Automática</span>`
+        : !g.conEnlaces ? '<span class="ins neutro">A mano: el anuncio no trae enlaces</span>' : '<span class="ins neutro">A mano</span>';
+      return `<tr><td data-et="Plataforma"><button type="button" class="abrir" data-accion="ir" data-ver="licitaciones" data-f="${fParam({ plataforma: p })}">${esc(p)}</button></td>
+        <td class="der num" data-et="Licitaciones">${entero(g.total)}</td><td class="der num" data-et="Informática">${entero(g.info)}</td><td data-et="Descarga de pliegos">${descarga}</td></tr>`;
+    }).join('');
+    $('tabla-fuentes').innerHTML = `<div class="tabla-desplazable"><table class="tabla-simple apilable" style="margin:0"><caption class="sr">Plataformas de la jornada</caption>
+      <thead><tr><th scope="col">Plataforma</th><th scope="col" class="der">Licitaciones</th><th scope="col" class="der">Informática</th><th scope="col">Descarga de pliegos</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <div class="tarjeta-cuerpo" style="padding-top:8px">${SERVIDOR
+        ? (AUTO.length ? `<p class="ayuda">El programa local puede descargar pliegos por sí solo de: </p><div class="hosts">${AUTO.map((h) => `<code>${esc(h)}</code>`).join('')}</div><p class="ayuda">Algunas plataformas solo lo permiten en cierta franja horaria. Si es así, el programa lo indica al intentarlo («Fuera de horario»).</p>`
+          : '<p class="ayuda">Ninguna plataforma tiene autorizada la descarga automática: todos los pliegos se descargan a mano.</p>')
+        : '<p class="ayuda">En esta copia de solo lectura no se descarga nada. Ábrela con «Abrir panel.cmd» para ver qué plataformas permiten la descarga automática.</p>'}</div>`;
+
+    const porFuente = new Map();
+    for (const r of registros) porFuente.set(r.fuente, (porFuente.get(r.fuente) ?? 0) + 1);
+    $('como-fuentes').innerHTML = `
+      <h3>Fuentes oficiales</h3>
+      <p>Las licitaciones salen de los datos abiertos de la Plataforma de Contratación del Sector Público (PLACSP), que publica el Ministerio de Hacienda. En esta jornada:</p>
+      <ul>${[...porFuente].map(([f, n]) => `<li><strong>${esc(f)}</strong>: ${plural(n, 'licitación', 'licitaciones')}</li>`).join('')}</ul>
+      <p>Cada licitación enlaza a su ficha en la plataforma oficial. Ante cualquier duda, manda lo que diga esa ficha.</p>
+      <h3>Pliegos</h3>
+      <p>Solo se descargan automáticamente de las plataformas que lo permiten en sus condiciones de uso. Los demás se descargan a mano en el navegador y se incorporan con «Buscar pliegos en Descargas» o con «Agregar PDF».</p>
+      <h3>Reglas que se cumplen siempre</h3>
+      <ul><li>Solo fuentes oficiales y datos abiertos.</li><li>Se respetan el archivo robots.txt y las condiciones de uso de cada plataforma.</li>
+        <li>Nunca se saltan captchas, inicios de sesión ni bloqueos.</li><li>Las peticiones van de una en una y con pausa.</li></ul>`;
+
+    $('estado-ia').innerHTML = !SERVIDOR ? '<p class="ayuda" style="margin:0">Solo con el programa local («Abrir panel.cmd»).</p>'
+      : !IA ? '<p class="ayuda" style="margin:0">Esta versión del programa local todavía no incluye el análisis con IA.</p>'
+      : IA.disponible ? caja('ok', `<p><strong>Disponible</strong> · modelo <code>${esc(IA.modelo)}</code>.</p><p>Antes de cada análisis se muestra cuánto cuesta y se pide confirmación. Cada dato de la ficha lleva su cita y su página del pliego.</p>`)
+      : caja('aviso', `<p><strong>No disponible.</strong> ${esc(IA.motivo ?? '')}</p>`);
+    pintarUltimaBusqueda();
+  }
+
+  function pintarUltimaBusqueda() {
+    let guardada = null;
+    try { guardada = JSON.parse(sessionStorage.getItem('radar-ultima-busqueda') ?? 'null'); } catch { /* sin almacenamiento */ }
+    const cuando = guardada?.consultado ?? meta.ultimaBusqueda;
+    $('ultima-busqueda').innerHTML = !BUSQUEDA
+      ? `<p class="ayuda" style="margin:0">${SERVIDOR ? 'Esta versión del programa local todavía no busca licitaciones nuevas.' : 'Solo con el programa local («Abrir panel.cmd»).'}</p>`
+      : !cuando ? '<p class="ayuda" style="margin:0">Todavía no se ha buscado. Pulsa «Buscar licitaciones nuevas» arriba.</p>'
+      : `<p style="margin:0 0 6px">Consultado el ${esc(fechaHora(cuando))}.</p>${guardada ? tablaFuentesBusqueda(guardada) : ''}`;
+  }
+
+  // ---------- barra superior y lateral ----------
+  function pintarCabecera() {
+    const lista = BUSQUEDA ? [...new Set([meta.fecha, ...meta.jornadas])].sort().reverse() : [meta.fecha];
+    $('jornada').innerHTML = BUSQUEDA
+      ? `<label for="jornada-sel">Jornada</label><select id="jornada-sel" class="control">${lista.map((f) => `<option value="${esc(f)}"${f === meta.fecha ? ' selected' : ''}>${esc(fechaJornada(f))}</option>`).join('')}</select>`
+      : `<span class="jornada-fija" title="Jornada de publicación">${icono('calendario')}<span class="sr">Jornada: </span>${esc(fechaJornada(meta.fecha))}</span>`;
+    pintarHora(meta.ultimaBusqueda);
+    pintarConexion(true);
+    const boton = $('buscar-nuevas');
+    if (SERVIDOR && !BUSQUEDA) boton.hidden = true;
+    if (!SERVIDOR) boton.setAttribute('aria-disabled', 'true');
+    if (!SERVIDOR) $('buscar-descargas').setAttribute('aria-disabled', 'true');
+    $('nav-n-licitaciones').textContent = entero(registros.length);
+    $('lateral-pie').innerHTML = `<p>${icono('reloj')} Datos del ${fecha(meta.generado)}${meta.generadoHora ? ' a las ' + esc(meta.generadoHora) : ''}</p>${SERVIDOR
+      ? '<p>Programa local de este ordenador. No se publica en internet.</p>'
+      : '<p><strong>Copia de solo lectura.</strong> Para buscar licitaciones, subir pliegos o analizarlos, abre «Abrir panel.cmd».</p>'}`;
+  }
+  function pintarHora(ultima) {
+    $('datos-hora').innerHTML = `<span>Datos: ${fecha(meta.generado)}${meta.generadoHora ? ', ' + esc(meta.generadoHora) : ''}</span>${ultima ? `<span class="ultima">Última búsqueda: ${esc(fechaHora(ultima))}</span>` : ''}`;
+  }
+  let conectado = SERVIDOR;
+  function pintarConexion() {
+    const el = $('conexion');
+    if (!SERVIDOR) {
+      el.className = 'conexion';
+      el.title = 'Copia del panel sin el programa local: se puede consultar, pero no buscar, subir ni analizar.';
+      el.innerHTML = `${icono('candado')}Solo lectura`;
+      return;
+    }
+    el.className = 'conexion ' + (conectado ? 'conectado' : 'caido');
+    el.title = conectado ? 'El panel está conectado al programa local de este ordenador.' : 'No responde el programa local. Vuelve a abrir «Abrir panel.cmd».';
+    el.innerHTML = `<span class="punto" aria-hidden="true"></span>${conectado ? 'Conectado al programa local' : 'Sin conexión con el programa local'}`;
+  }
+  async function comprobarConexion() {
+    if (!SERVIDOR) return;
+    let ok = false;
+    try { ok = (await fetch('/api/estado', { cache: 'no-store' })).ok; } catch { ok = false; }
+    if (ok !== conectado) { conectado = ok; pintarConexion(); }
+  }
+
+  // ---------- ficha de una licitación (panel lateral) ----------
+  const PESTANAS = [['resumen', 'Resumen'], ['pliegos', 'Pliegos'], ['ficha', 'Ficha'], ['dudas', 'Dudas']];
+  const refCita = (c) => `${DOC[c.documento] ?? c.documento}${c.pagina != null ? ', página ' + c.pagina : ''}`;
+  const cita = (c) => (c ? `<button type="button" class="cita" data-cita="${esc(c.texto)}" data-ref="${esc(mayuscula(refCita(c)))}" aria-label="${esc(`Cita del ${refCita(c)}: ${c.texto}`)}">${icono('documento')}${esc(DOC_CORTO[c.documento] ?? c.documento)}${c.pagina != null ? ' · p. ' + c.pagina : ''}</button>` : '');
+  const NO_CONSTA = '<span class="no-consta">No consta en el pliego</span>';
+  const dato = (d) => (d.valor == null ? NO_CONSTA : esc(typeof d.valor === 'number' ? euros(d.valor) : d.valor));
+  const filaDato = (n, d) => `<div><dt>${n}</dt><dd>${dato(d)}${cita(d.cita)}</dd></div>`;
+  const filaSimple = (n, v) => `<div><dt>${n}</dt><dd>${v}</dd></div>`;
+
+  function cajaValidacion(r, { completa = true } = {}) {
+    if (!r.ficha) return '';
+    const { validacion: v, documentos } = r.ficha;
+    const docs = documentos.map((d) => `${esc(DOC_CORTO[d.tipo] ?? d.tipo)}, ${plural(d.paginas, 'pág.', 'págs.')}`).join('; ');
+    let html;
+    if (v.errores.length) {
+      html = caja('peligro', `<p class="aviso-titulo">Ficha con ${plural(v.errores.length, 'error', 'errores')} de validación</p><p>Revísala antes de usarla: algún dato no coincide con el pliego o con el anuncio.</p><ul>${v.errores.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`);
+    } else if (incompleta(r)) {
+      html = caja('aviso', `<p class="aviso-titulo">Ficha validada, pero incompleta</p><p>Cada dato sale del pliego (${docs}). ${r.revision?.pliegosNoDisponibles
+        ? 'El documento con el baremo no está publicado.' : 'El pliego remite el baremo y otros datos a un documento que falta: súbelo en «Agregar PDF» (pestaña Pliegos).'}</p>`);
+    } else {
+      html = caja('ok', `<p class="aviso-titulo">Ficha validada</p><p>Cada dato sale del pliego (${docs}) y su cita se ha comprobado en la página indicada.</p>`);
+    }
+    if (completa && v.avisos.length) html += caja('aviso', `<p class="aviso-titulo">${plural(v.avisos.length, 'aviso', 'avisos')} de la validación</p><p>No impiden usar la ficha, pero conviene mirarlos.</p><ul>${v.avisos.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`);
+    return html;
+  }
+
+  function cajaSinFicha(r) {
+    const docs = r.documentos.filter((d) => d.tipo === 'PCAP' || d.tipo === 'PPT');
+    if (r.revision?.pliegosNoDisponibles) return caja('neutro', `<p class="aviso-titulo">Pliegos no disponibles</p><p>${esc(r.revision.pliegosNoDisponibles)}</p>`);
+    if (r.pliegosRecibidos?.length) return caja('aviso', `<p class="aviso-titulo">PDF recibidos, ficha pendiente</p><p>${r.pliegosRecibidos.map((d) => `${esc(DOC_CORTO[d.tipo] ?? d.tipo)} (${plural(d.paginas, 'página', 'páginas')})`).join(', ')}. La ficha se prepara a partir de ellos${IA ? ' con «Analizar con IA»' : ''}.</p>`);
+    if (r.revision) return caja('aviso', `<p class="aviso-titulo">Falta leer los pliegos</p><p>${docs.length
+      ? 'Descarga el PCAP y el PPT de la pestaña Pliegos y guárdalos en Descargas.'
+      : 'El anuncio no trae los pliegos: ábrelos desde la ficha oficial de la plataforma y descárgalos desde allí.'}</p>`);
+    return caja('neutro', '<p class="aviso-titulo">Sin ficha del pliego</p><p>Esta licitación no está entre las seleccionadas. Si te interesa, descarga sus pliegos y prepárala desde la pestaña Pliegos.</p>');
+  }
+
+  function panelResumen(r) {
+    const motivo = r.revision
+      ? caja(r.revision.nivel === 'principal' ? 'info' : 'aviso', `<p class="aviso-titulo">${r.revision.nivel === 'principal' ? 'Por qué encaja' : 'Por qué es un caso frontera'}</p><p>${esc(r.revision.motivo)}</p>`, r.revision.nivel === 'principal' ? 'estrella' : 'alerta')
+      : r.informatica.pasa ? caja('neutro', `<p class="aviso-titulo">Sin revisar</p><p>El filtro automático la marca como informática (${esc(r.informatica.motivo)}).</p>`)
+      : caja('neutro', '<p class="aviso-titulo">Sin revisar</p><p>No está entre las seleccionadas de la jornada.</p>');
+    const estadoFicha = r.ficha ? cajaValidacion(r, { completa: false }) : cajaSinFicha(r);
+    return `${motivo}
+      <section class="seccion"><h3>Estado de la ficha <span class="ins ${estadoRevision(r).clase}">${estadoRevision(r).texto}</span></h3>${estadoFicha}
+        <button type="button" class="boton pequeno" data-accion="pestana" data-pestana="${r.ficha ? 'ficha' : 'pliegos'}">${r.ficha ? 'Ver la ficha' : 'Ir a Pliegos'}${icono('der')}</button></section>
+      <section class="seccion"><h3>Datos básicos</h3><dl class="filas-dato">
+        ${filaSimple('Expediente', esc(r.expediente ?? 'sin número (anuncio previo)'))}
+        ${filaSimple('Órgano de contratación', `${esc(r.organo)}${r.administracion ? ` <span class="suave">(${esc(r.administracion)})</span>` : ''}`)}
+        ${filaSimple('Presupuesto sin IVA', `<span class="num">${euros(r.importeSinIva)}</span>${r.valorEstimado != null ? ` <span class="suave">· valor estimado ${euros(r.valorEstimado)}</span>` : ''}`)}
+        ${filaSimple('Publicada', fecha(r.publicada))}
+        ${filaSimple('Cierre (anuncio)', `${fecha(r.cierre.fecha)}${r.cierre.hora ? ' a las ' + esc(r.cierre.hora) : ''}${r.cierre.zona === 'Europe/Madrid' ? ' (hora peninsular)' : ''} <span class="ins ${plazo(r).clase}">${plazo(r).texto}</span>`)}
+        ${filaSimple('Estado', esc(ESTADO_LIC[r.estado] ?? r.estado))}
+        ${filaSimple('Tipo y procedimiento', `${esc(r.tipoContrato ?? '—')} · ${esc(r.procedimiento ?? '—')}`)}
+        ${filaSimple('Lugar', esc(r.zona ?? '—'))}
+        ${filaSimple('CPV', esc(r.cpv.join(', ') || '—'))}
+        ${filaSimple('Plataforma', `${esc(r.plataforma)} <span class="suave">· ${esc(r.fuente)}</span>`)}
+      </dl></section>
+      ${r.enlace ? `<p>${externo(r.enlace, 'Abrir la ficha oficial en la plataforma', 'boton')}</p>` : '<p class="ayuda">El anuncio no trae enlace a la ficha oficial.</p>'}`;
+  }
+
+  function panelPliegos(r) {
+    const rk = (t) => (t === 'PCAP' ? 0 : t === 'PPT' ? 1 : 2);
+    const publicados = [...r.documentos].sort((a, b) => rk(a.tipo) - rk(b.tipo));
+    const enSistema = r.ficha?.documentos ?? r.pliegosRecibidos ?? [];
+    const recibidosSinFicha = !r.ficha && r.pliegosRecibidos?.length;
+    let html = (r.ficha && !incompleta(r)) ? '' : (r.ficha ? cajaValidacion(r, { completa: false }) : cajaSinFicha(r));
+    html += `<section class="seccion"><h3>Documentos publicados</h3>${publicados.length
+      ? `<ul class="lista-docs">${publicados.map((d) => `<li><span class="ins ${d.tipo === 'PCAP' || d.tipo === 'PPT' ? 'acento' : 'neutro'}">${esc(DOC_PUBLICADO[d.tipo] ?? d.tipo)}</span>${externo(d.url, esc(d.nombre ?? d.tipo))}</li>`).join('')}</ul>`
+      : `<p>El anuncio no trae enlaces a los pliegos.${r.enlace ? ` Búscalos en la ${externo(r.enlace, 'ficha oficial')}.` : ''}</p>`}</section>
+      <section class="seccion"><h3>PDF en el sistema</h3>${enSistema.length
+        ? `<ul class="lista-docs">${enSistema.map((d) => `<li><span class="ins ${r.ficha ? 'ok' : 'aviso'}">${esc(DOC_CORTO[d.tipo] ?? d.tipo)}</span><span>${esc(d.nombre)}</span><span class="doc-pag num">${plural(d.paginas, 'página', 'páginas')}</span></li>`).join('')}</ul>
+          <p class="ayuda">${r.ficha ? 'Estos documentos se han usado para la ficha.' : 'Recibidos y sin analizar todavía.'}</p>`
+        : '<p class="ayuda">Todavía no hay ningún PDF de esta licitación en el sistema.</p>'}</section>`;
+    if (!SERVIDOR) {
+      return html + `<section class="seccion"><h3>Agregar PDF</h3>${caja('info', '<p>Para subir pliegos, descargarlos automáticamente o analizarlos con IA, abre el panel con <strong>«Abrir panel.cmd»</strong> (en la carpeta del sistema).</p>')}</section>`;
+    }
+    const k = r._i;
+    if (descargable(r)) {
+      html += `<section class="seccion"><h3>Descargar automáticamente</h3><p class="ayuda">Esta plataforma permite que el programa descargue los pliegos por ti.</p>
+        <button type="button" class="boton" data-accion="descargar" data-r="${k}" data-destino="estado-descarga-${k}">${icono('descargar')}Descargar automáticamente</button>
+        <div id="estado-descarga-${k}" aria-live="polite" style="margin-top:10px"></div></section>`;
+    }
+    const notaManual = descargable(r) ? '' : `<p class="ayuda">${r.documentos.length ? 'Esta plataforma no permite la descarga automática: descarga los pliegos con los enlaces de arriba y súbelos aquí.' : 'El anuncio no trae enlaces: busca los pliegos en la ficha oficial y súbelos aquí.'}</p>`;
+    html += `<section class="seccion"><h3>Agregar PDF</h3>${notaManual}
+      <div class="zona-archivos" id="zona-${k}"><input type="file" id="archivos-${k}" accept="application/pdf,.pdf" multiple aria-describedby="zona-ayuda-${k}">
+        <label class="zona-etiqueta" for="archivos-${k}">${icono('subir')}<span><strong>Elige uno o varios PDF del expediente</strong><br><span class="ayuda" id="zona-ayuda-${k}">o arrástralos aquí. Después indica de qué documento se trata.</span></span></label></div>
+      <div id="lista-archivos-${k}"></div>
+      <button type="button" class="boton primario" id="subir-${k}" data-accion="subir" data-r="${k}" disabled>${icono('subir')}Subir</button>
+      <div id="estado-subida-${k}" aria-live="polite" style="margin-top:10px"></div></section>`;
+    if (IA) html += `<section class="seccion"><h3>${icono('ia')}${r.ficha ? 'Volver a analizar con IA' : 'Analizar con IA'}</h3><div id="ia-zona" aria-live="polite">${htmlIA(r)}</div></section>`;
+    else if (recibidosSinFicha) html += '<p class="ayuda">La ficha se prepara a partir de los PDF recibidos.</p>';
+    return html;
+  }
+
+  function panelFicha(r) {
+    if (!r.ficha) return `${cajaSinFicha(r)}${vacio('documento', 'Todavía no hay ficha del pliego', '<p>Cuando se analicen los pliegos aparecerán aquí los cuatro bloques: qué piden, cuánto pagan, baremo y cierre, con la cita de cada dato.</p><button type="button" class="boton" data-accion="pestana" data-pestana="pliegos">Ir a Pliegos</button>')}`;
+    const { ficha: f } = r.ficha;
+    const cp = f.cuantoPagan, b = f.baremo, c = f.cierre;
+    const sumas = b.criterios.reduce((s, k) => { if (k.puntos != null) s[k.tipo === 'automatico' ? 'auto' : 'juicio'] += k.puntos; return s; }, { auto: 0, juicio: 0 });
+    const anuncio = `${fecha(r.cierre.fecha)}${r.cierre.hora ? ' a las ' + esc(r.cierre.hora) : ''}`;
+    const cierre = c.fecha.valor
+      ? `${fecha(c.fecha.valor)}${c.hora.valor ? ' a las ' + esc(c.hora.valor) : ''}${cita(c.fecha.cita)}${c.hora.cita && c.hora.cita.texto !== c.fecha.cita?.texto ? cita(c.hora.cita) : ''}
+         <span class="sub">Según el pliego.${r.cierre.fecha && c.fecha.valor !== r.cierre.fecha ? ` <span style="color:var(--aviso);font-weight:600">El anuncio dice ${anuncio}.</span>` : ''}</span>`
+      : `${anuncio}<span class="sub">Según el anuncio: el pliego remite a él.</span>`;
+    const baremo = b.criterios.length
+      ? `<div class="tabla-desplazable"><table class="tabla-simple apilable"><caption class="sr">Criterios de adjudicación</caption>
+          <thead><tr><th scope="col">Criterio</th><th scope="col" class="der">Puntos</th><th scope="col">Cómo se calcula</th></tr></thead>
+          <tbody>${b.criterios.map((k) => `<tr><td data-et="Criterio"><strong>${esc(k.criterio)}</strong><div class="insignias" style="margin-top:4px"><span class="ins ${k.tipo === 'automatico' ? 'neutro' : 'aviso'}">${k.tipo === 'automatico' ? 'Automático' : 'Juicio de valor'}</span>${k.lote ? `<span class="ins borde">Lote ${esc(k.lote)}</span>` : ''}</div></td>
+            <td class="der num" data-et="Puntos">${k.puntos ?? '—'}</td><td data-et="Cómo se calcula">${esc(k.comoSeCalcula)}${cita(k.cita)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="der num">${b.puntuacionTotal ?? '?'}</td><td class="suave">${sumas.auto} automáticos · ${sumas.juicio} de juicio de valor</td></tr></tfoot></table></div>`
+      : caja('aviso', `<p class="aviso-titulo">Los pliegos analizados no traen el baremo</p><p>El PCAP lo remite a un documento aparte (cuadro de características o carátula) que hay que descargar de la ficha oficial.${r.criteriosAnuncio.length ? ' Mientras tanto, estos son los criterios del anuncio oficial, sin comprobar con el pliego:' : ' El anuncio tampoco los trae.'}</p>`)
+        + (r.criteriosAnuncio.length ? `<div class="tabla-desplazable"><table class="tabla-simple"><thead><tr><th scope="col">Criterio (según el anuncio)</th><th scope="col" class="der">Peso</th></tr></thead><tbody>${r.criteriosAnuncio.map((k) => `<tr><td>${esc(k.descripcion)}</td><td class="der num">${k.peso ?? '—'}</td></tr>`).join('')}</tbody></table></div>` : '');
+    return `${cajaValidacion(r)}
+      <p class="ayuda">${icono('info')} Pasa el ratón por la referencia de página (o tócala) para ver la frase original del pliego.</p>
+      <section class="bloque"><h3><span class="bloque-num">1</span>Qué piden</h3><div class="bloque-cuerpo">
+        <p>${esc(f.quePiden.resumen)}${cita(f.quePiden.cita)}</p>
+        ${f.quePiden.trabajos.length ? `<h4>Trabajos y entregables</h4><ul>${f.quePiden.trabajos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${f.quePiden.lotes.length ? `<h4>Lotes</h4><ul>${f.quePiden.lotes.map((l) => `<li><strong>Lote ${esc(l.id)}</strong>: ${esc(l.descripcion)}</li>`).join('')}</ul>` : ''}
+      </div></section>
+      <section class="bloque"><h3><span class="bloque-num">2</span>Cuánto pagan</h3><div class="bloque-cuerpo"><dl class="filas-dato">
+        ${filaDato('Presupuesto sin IVA', cp.presupuestoSinIva)}${filaDato('Presupuesto con impuestos', cp.presupuestoConIva)}${filaDato('Valor estimado', cp.valorEstimado)}
+        ${filaDato('Duración', cp.duracion)}${filaDato('Prórrogas', cp.prorrogas)}${filaDato('Forma de pago', cp.formaPago)}
+      </dl></div></section>
+      <section class="bloque"><h3><span class="bloque-num">3</span>Baremo${b.criterios.length ? ` <span class="ins neutro">${b.puntuacionTotal ?? '?'} puntos</span>` : ''}</h3><div class="bloque-cuerpo">
+        ${baremo}
+        <dl class="filas-dato" style="margin-top:12px">${filaDato('Fórmula del precio', b.formulaPrecio)}${filaDato('Baja temeraria', b.bajaTemeraria)}${filaDato('Umbral mínimo técnico', b.umbralMinimoTecnico)}</dl>
+      </div></section>
+      <section class="bloque"><h3><span class="bloque-num">4</span>Cierre</h3><div class="bloque-cuerpo"><dl class="filas-dato">
+        ${filaSimple('Fecha y hora', cierre)}${filaDato('Dónde se presenta', c.dondeSePresenta)}${filaDato('Idioma de la oferta', c.idiomaOferta)}
+      </dl></div></section>
+      <section class="bloque"><h3>${icono('ok')}Solvencia</h3><div class="bloque-cuerpo"><dl class="filas-dato">
+        ${filaDato('Económica', f.solvencia.economica)}${filaDato('Técnica', f.solvencia.tecnica)}${filaDato('Clasificación', f.solvencia.clasificacion)}
+      </dl></div></section>
+      <section class="bloque"><h3>${icono('documento')}Documentación que hay que presentar <span class="contador">${entero(f.documentacion.length)}</span></h3><div class="bloque-cuerpo">
+        ${f.documentacion.length ? `<ul>${f.documentacion.map((d) => `<li>${esc(d.nombre)}${d.sobre ? ` <span class="ins borde">${esc(d.sobre)}</span>` : ''}${cita(d.cita)}</li>`).join('')}</ul>` : `<p>${NO_CONSTA}</p>`}
+      </div></section>`;
+  }
+
+  function panelDudas(r) {
+    if (!r.ficha) return vacio('info', 'Todavía no hay dudas', '<p>Las dudas salen al analizar los pliegos: contradicciones entre documentos o datos que no cuadran con el anuncio.</p>');
+    const d = r.ficha.ficha.dudas;
+    if (!d.length) return vacio('ok', 'La ficha no tiene dudas', '<p>No hay puntos marcados para que los revise una persona.</p>');
+    return `<p class="ayuda" style="margin-top:0">Contradicciones entre documentos, datos que no cuadran con el anuncio o puntos que debe revisar una persona antes de decidir.</p>
+      <ol class="dudas">${d.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  }
+  const CONTENIDO = { resumen: panelResumen, pliegos: panelPliegos, ficha: panelFicha, dudas: panelDudas };
+
+  /**
+   * Descripción breve en castellano para la cabecera de la ficha: el motivo de la revisión o el
+   * resumen de la ficha. El título oficial (a veces en catalán o euskera, y muy largo) va debajo.
+   */
+  function descripcionCorta(r) {
+    const texto = r.revision?.motivo || r.ficha?.ficha.quePiden.resumen || '';
+    const primera = texto.split(/(?<=[a-záéíóúñ)])\. /i)[0]?.replace(/\.$/, '').trim();
+    return primera && primera.length > 10 ? primera : null;
+  }
+
+  function htmlFicha(r) {
+    const idx = contexto.indexOf(r);
+    const p = plazo(r), e = estadoPliego(r), rev = estadoRevision(r);
+    const errores = r.ficha?.validacion.errores.length ?? 0;
+    const dudas = r.ficha?.ficha.dudas.length ?? 0;
+    const extra = { ficha: errores ? `<span class="contador alerta" aria-label="${plural(errores, 'error', 'errores')}">${errores}</span>` : '', dudas: dudas ? `<span class="contador">${dudas}</span>` : '' };
+    return `<div class="cajon-cab">
+      <div class="cajon-barra">
+        <span class="cajon-exp num">${r.expediente ? 'Exp. ' + esc(r.expediente) : 'Sin número de expediente'}</span>
+        <span class="cajon-pos">${contexto.length > 1 ? `${idx + 1} de ${contexto.length}` : ''}</span>
+        <span class="cajon-botones">
+          <button type="button" class="boton icono fantasma" id="ficha-anterior" aria-label="Licitación anterior"${idx <= 0 ? ' disabled' : ''}>${icono('izq')}</button>
+          <button type="button" class="boton icono fantasma" id="ficha-siguiente" aria-label="Licitación siguiente"${idx < 0 || idx >= contexto.length - 1 ? ' disabled' : ''}>${icono('der')}</button>
+          <button type="button" class="boton icono fantasma" id="ficha-cerrar" aria-label="Cerrar la ficha">${icono('cerrar')}</button>
+        </span>
+      </div>
+      <h2 id="ficha-titulo" tabindex="-1">${esc(descripcionCorta(r) ?? r.titulo)}</h2>
+      ${descripcionCorta(r) ? `<p class="titulo-oficial"><span class="${r.titulo.length > 160 ? 'clamp3' : ''}" id="titulo-oficial">Título oficial: ${esc(r.titulo)}</span>${r.titulo.length > 160
+        ? ` <button type="button" aria-controls="titulo-oficial" aria-expanded="false" onclick="const t=document.getElementById('titulo-oficial');const a=t.classList.toggle('clamp3');this.setAttribute('aria-expanded',String(!a));this.textContent=a?'Ver completo':'Ver menos'">Ver completo</button>` : ''}</p>` : ''}
+      <p class="cajon-organo">${esc(r.organo)}</p>
+      <div class="insignias">${insigniaNivel(r)}<span class="ins ${p.clase}">${p.texto}</span>${e ? `<span class="ins ${e.clase}">${e.corto}</span>` : ''}${insigniaEstadoLic(r)}</div>
+      <dl class="cifras">
+        <div><dt>Presupuesto sin IVA</dt><dd class="num">${euros(r.importeSinIva)}</dd></div>
+        <div><dt>Cierre</dt><dd class="num">${fecha(r.cierre.fecha)}${r.cierre.hora ? ' ' + esc(r.cierre.hora) : ''}</dd></div>
+        <div><dt>Plataforma</dt><dd>${esc(r.plataforma)}</dd></div>
+        <div><dt>Ficha del pliego</dt><dd class="${rev.clase}">${rev.texto}</dd></div>
+      </dl>
+      <div class="pestanas" role="tablist" aria-label="Apartados de la licitación">${PESTANAS.map(([id, nombre]) => `<button type="button" role="tab" class="pestana" id="tab-${id}" data-pestana="${id}" aria-controls="panel-${id}" aria-selected="${id === pestana}" tabindex="${id === pestana ? 0 : -1}">${nombre}${extra[id] ?? ''}</button>`).join('')}</div>
+    </div>
+    <div class="cajon-cuerpo" id="cajon-cuerpo">${PESTANAS.map(([id]) => `<div role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" tabindex="0"${id === pestana ? '' : ' hidden'}>${CONTENIDO[id](r)}</div>`).join('')}</div>
+    <div class="cita-flotante" id="cita-flotante" hidden aria-hidden="true"></div>`;
+  }
+
+  let volverA = null;
+  const archivosElegidos = new Map();
+  function abrir(r, { lista, pestana: p = 'resumen', foco = 'ficha-titulo' } = {}) {
+    if (!r) return;
+    const dlg = $('ficha');
+    if (!dlg.open) volverA = document.activeElement;
+    contexto = lista && lista.includes(r) ? lista : contexto.includes(r) ? contexto : [r];
+    fichaAbierta = r;
+    pestana = PESTANAS.some(([id]) => id === p) ? p : 'resumen';
+    dlg.innerHTML = htmlFicha(r);
+    activarArchivos(r);
+    if (!dlg.open) dlg.showModal();
+    ($(foco) && !$(foco).disabled ? $(foco) : $('ficha-titulo')).focus();
+    pintarSeleccion();
+    guardarHash(false);
+  }
+  function cerrarFicha() { if ($('ficha').open) $('ficha').close(); }
+  function mostrarPestana(id, enfocar = false) {
+    if (!fichaAbierta || !PESTANAS.some(([p]) => p === id)) return;
+    pestana = id;
+    for (const [p] of PESTANAS) {
+      const t = $('tab-' + p);
+      t.setAttribute('aria-selected', String(p === id));
+      t.tabIndex = p === id ? 0 : -1;
+      $('panel-' + p).hidden = p !== id;
+    }
+    $('cajon-cuerpo').scrollTop = 0;
+    ocultarCita();
+    if (enfocar) $('tab-' + id).focus();
+    guardarHash(false);
+  }
+
+  // Cita flotante: al pasar el ratón, al recibir el foco o al tocarla. Esc la cierra.
+  let citaTimer = 0;
+  function mostrarCita(b) {
+    const t = $('cita-flotante');
+    if (!t) return;
+    clearTimeout(citaTimer);
+    const cab = document.createElement('strong');
+    cab.textContent = b.dataset.ref;
+    const q = document.createElement('span');
+    q.textContent = `«${b.dataset.cita}»`;
+    t.replaceChildren(cab, q);
+    t.hidden = false;
+    const r = b.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+    const x = Math.min(Math.max(8, r.left), innerWidth - w - 8);
+    let y = r.bottom + 6;
+    if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
+    t.style.left = x + 'px';
+    t.style.top = y + 'px';
+  }
+  function ocultarCita(retardo = 0) {
+    clearTimeout(citaTimer);
+    citaTimer = setTimeout(() => { const t = $('cita-flotante'); if (t) t.hidden = true; }, retardo);
+  }
+  const citaVisible = () => $('cita-flotante') && !$('cita-flotante').hidden;
+
+  (function eventosFicha() {
+    const dlg = $('ficha');
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) return cerrarFicha();
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.id === 'ficha-cerrar') return cerrarFicha();
+      if (t.id === 'ficha-anterior' || t.id === 'ficha-siguiente') {
+        const i = contexto.indexOf(fichaAbierta) + (t.id === 'ficha-anterior' ? -1 : 1);
+        if (contexto[i]) abrir(contexto[i], { lista: contexto, pestana, foco: t.id });
+        return;
+      }
+      if (t.getAttribute('role') === 'tab') return mostrarPestana(t.dataset.pestana);
+      if (t.classList.contains('cita')) return mostrarCita(t);
+    });
+    dlg.addEventListener('keydown', (e) => {
+      const tab = e.target.closest('[role=tab]');
+      if (!tab) return;
+      const tabs = [...dlg.querySelectorAll('[role=tab]')];
+      let i = tabs.indexOf(tab);
+      if (e.key === 'ArrowRight') i = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') i = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      mostrarPestana(tabs[i].dataset.pestana, true);
+    });
+    dlg.addEventListener('pointerover', (e) => {
+      const b = e.target.closest('.cita');
+      if (b) mostrarCita(b);
+      else if (e.target.closest('#cita-flotante')) clearTimeout(citaTimer);
+    });
+    dlg.addEventListener('pointerout', (e) => { if (e.target.closest('.cita, #cita-flotante')) ocultarCita(150); });
+    dlg.addEventListener('focusin', (e) => { const b = e.target.closest('.cita'); if (b) mostrarCita(b); });
+    dlg.addEventListener('focusout', (e) => { if (e.target.closest('.cita')) ocultarCita(0); });
+    // Al desplazarse, la cita con el foco se recoloca; la del ratón se oculta.
+    dlg.addEventListener('scroll', () => { const f = document.activeElement; if (f?.classList.contains('cita') && dlg.contains(f)) mostrarCita(f); else ocultarCita(0); }, true);
+    dlg.addEventListener('cancel', (e) => { if (citaVisible()) { e.preventDefault(); ocultarCita(0); } });
+    dlg.addEventListener('close', () => {
+      const r = fichaAbierta;
+      fichaAbierta = null;
+      dlg.innerHTML = '';
+      pintarSeleccion();
+      guardarHash(false);
+      const fila = r && [...$('filas').querySelectorAll('tr[data-i]')].find((tr) => actuales[+tr.dataset.i] === r);
+      const destino = volverA?.isConnected ? volverA : fila?.querySelector('.abrir');
+      destino?.focus?.();
+    });
+  })();
+
+  // ---------- avisos ----------
+  const ICONO_AVISO = { ok: 'ok', aviso: 'alerta', peligro: 'error', info: 'info' };
+  function aviso({ id, tipo = 'info', titulo, html = '', acciones = '', cargando = false, desplazar = false }) {
+    let el = id ? $('aviso-' + id) : null;
+    if (!el) {
+      el = document.createElement('div');
+      if (id) el.id = 'aviso-' + id;
+      $('avisos').prepend(el);
+    }
+    el.className = `aviso caja ${tipo}`;
+    el.innerHTML = `${cargando ? GIRANDO : icono(ICONO_AVISO[tipo])}<div class="caja-cuerpo"><p class="aviso-titulo">${titulo}</p>${html}${acciones ? `<div class="aviso-acciones">${acciones}</div>` : ''}</div>
+      <button type="button" class="boton icono pequeno fantasma" data-accion="cerrar-aviso" aria-label="Cerrar este aviso">${icono('cerrar')}</button>`;
+    if (desplazar) window.scrollTo({ top: 0, behavior: 'smooth' });
+    return el;
+  }
+  const BOTON_ACTUALIZAR = (texto = 'Actualizar el panel', extra = '') => `<button type="button" class="boton pequeno primario" data-accion="recargar"${extra}>${icono('actualizar')}${texto}</button>`;
+  const cambiados = new Set();
+  function avisarCambio(r) {
+    cambiados.add(r.id);
+    aviso({ id: 'cambios', tipo: 'info', titulo: 'Hay cambios sin mostrar', html: `<p>Has incorporado pliegos o fichas en ${plural(cambiados.size, 'licitación', 'licitaciones')}. Actualiza el panel para verlos.</p>`, acciones: BOTON_ACTUALIZAR() });
+  }
+  function soloLectura(accion) {
+    aviso({ id: 'solo-lectura', tipo: 'info', titulo: 'Esta copia del panel es de solo lectura', desplazar: true,
+      html: `<p>Para ${accion}, abre el panel con <strong>«Abrir panel.cmd»</strong> (en la carpeta del sistema). Así se conecta al programa local de este ordenador.</p>` });
+  }
+  function recargar(el) {
+    if (el?.dataset.pestana && fichaAbierta) { pestana = el.dataset.pestana; guardarHash(false); }
+    location.reload();
+  }
+  let ocupados = 0;
+  window.addEventListener('beforeunload', (e) => { if (ocupados > 0) { e.preventDefault(); e.returnValue = ''; } });
+  // Temporizadores de las operaciones largas.
+  setInterval(() => {
+    for (const el of document.querySelectorAll('[data-desde]')) el.textContent = mmss((Date.now() - Number(el.dataset.desde)) / 1000);
+    for (const el of document.querySelectorAll('[data-tarde]')) {
+      if (Date.now() - Number(el.dataset.tarde) > 180e3) { el.textContent = 'Está tardando más de lo habitual. Sigue esperando: el resultado aparecerá aquí.'; delete el.dataset.tarde; }
+    }
+  }, 1000);
+
+  /** Llamada al programa local. Lanza un error con un mensaje claro si algo falla. */
+  async function api(ruta, opciones = {}) {
+    let res;
+    try { res = await fetch(ruta, { method: 'POST', ...opciones }); }
+    catch { conectado = false; pintarConexion(); throw new Error('No se pudo conectar con el programa local. Comprueba que su ventana sigue abierta.'); }
+    let j;
+    try { j = await res.json(); } catch { throw new Error(`El programa local respondió de forma inesperada (código ${res.status}).`); }
+    if (!j.ok) throw new Error(j.error || `Error ${res.status}`);
+    return j;
+  }
+
+  // ---------- agregar PDF ----------
+  const TIPOS = [['auto', 'Detectar por el nombre'], ['PCAP', 'PCAP (cláusulas administrativas)'], ['PPT', 'PPT (prescripciones técnicas)'],
+    ['cuadro_resumen', 'Cuadro de características o carátula'], ['anexo', 'Anexo']];
+  const tamano = (b) => (b >= 1048576 ? `${nf({ maximumFractionDigits: 1 }).format(b / 1048576)} MB` : `${entero(Math.max(1, Math.round(b / 1024)))} KB`);
+  function activarArchivos(r) {
+    const k = r._i, entrada = $('archivos-' + k), zona = $('zona-' + k);
+    if (!entrada) return;
+    const elegir = (lista) => {
+      const pdf = [...lista].filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+      archivosElegidos.set(r.id, pdf);
+      $('lista-archivos-' + k).innerHTML = pdf.map((f, i) => `<div class="archivo"><span class="archivo-nombre">${icono('documento')} ${esc(f.name)} <span class="suave">(${tamano(f.size)})</span></span>
+        <span><label class="sr" for="tipo-${k}-${i}">Tipo de documento de ${esc(f.name)}</label><select id="tipo-${k}-${i}" class="control" style="width:100%">${TIPOS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></span>
+        <span class="archivo-estado" id="est-${k}-${i}" aria-live="polite"></span></div>`).join('')
+        + (lista.length > pdf.length ? `<p class="ayuda" style="color:var(--aviso)">${plural(lista.length - pdf.length, 'archivo no es', 'archivos no son')} PDF y no se subirá${lista.length - pdf.length === 1 ? '' : 'n'}.</p>` : '');
+      $('subir-' + k).disabled = !pdf.length;
+      $('subir-' + k).innerHTML = `${icono('subir')}${pdf.length ? `Subir ${plural(pdf.length, 'PDF', 'PDF')}` : 'Subir'}`;
+      $('estado-subida-' + k).innerHTML = '';
+    };
+    entrada.addEventListener('change', () => elegir(entrada.files));
+    zona.addEventListener('dragover', (e) => { e.preventDefault(); zona.classList.add('encima'); });
+    zona.addEventListener('dragleave', () => zona.classList.remove('encima'));
+    zona.addEventListener('drop', (e) => { e.preventDefault(); zona.classList.remove('encima'); elegir(e.dataTransfer.files); });
+  }
+  async function subirArchivos(r) {
+    const k = r._i, archivos = archivosElegidos.get(r.id) ?? [], boton = $('subir-' + k);
+    if (!archivos.length || !boton || boton.disabled) return;
+    boton.disabled = true;
+    boton.innerHTML = `${GIRANDO}Subiendo…`;
+    ocupados++;
+    let bien = 0;
+    const poner = (i, clase, html) => { const el = $(`est-${k}-${i}`); if (el) { el.className = 'archivo-estado ' + clase; el.innerHTML = html; } };
+    for (const [i, f] of archivos.entries()) {
+      const tipo = $(`tipo-${k}-${i}`)?.value ?? 'auto';
+      poner(i, '', `${GIRANDO} Subiendo…`);
+      try {
+        const j = await api(`/api/pdf?id=${encodeURIComponent(r.id)}&nombre=${encodeURIComponent(f.name)}&tipo=${encodeURIComponent(tipo)}`, { headers: { 'Content-Type': 'application/pdf' }, body: f });
+        bien++;
+        const sinTexto = j.documento.paginasSinTexto?.length ?? 0;
+        poner(i, 'ok', `${icono('ok')}<span>Guardado como ${esc(DOC_CORTO[j.documento.tipo] ?? j.documento.tipo)} (${plural(j.documento.paginas, 'página', 'páginas')}${sinTexto ? `, ${sinTexto} sin texto` : ''}).</span>`);
+      } catch (e) {
+        poner(i, 'peligro', `${icono('error')}<span>${esc(e.message)}</span>`);
+      }
+    }
+    ocupados--;
+    const est = $('estado-subida-' + k);
+    if (est) est.innerHTML = bien
+      ? caja('ok', `<p><strong>${plural(bien, 'PDF guardado', 'PDF guardados')}${bien < archivos.length ? ` de ${entero(archivos.length)}` : ''}.</strong> Actualiza el panel para verlos${IA ? ' y, después, analízalos con IA' : ''}.</p><div class="botones">${BOTON_ACTUALIZAR('Actualizar el panel', ' data-pestana="pliegos"')}</div>`)
+      : caja('peligro', '<p><strong>No se ha guardado ningún PDF.</strong> Revisa el mensaje de cada archivo; si no se reconoce el tipo, elígelo en la lista.</p>');
+    if (boton.isConnected) { boton.disabled = false; boton.innerHTML = `${icono('subir')}Subir`; }
+    if (bien) avisarCambio(r);
+  }
+
+  // ---------- descarga automática y bandeja de Descargas ----------
+  const ESTADOS = { descargado: ['Descargado', 'ok'], simulado: ['Simulado', 'acento'], no_autorizada: ['No permitido', 'aviso'], fuera_de_horario: ['Fuera de horario', 'aviso'],
+    bloqueado_por_robots: ['Bloqueado por la plataforma', 'peligro'], omitido: ['Omitido', 'neutro'], error: ['Error', 'peligro'] };
+  async function descargarAuto(r, boton, destino) {
+    if (!SERVIDOR) return soloLectura('descargar los pliegos automáticamente');
+    if (!r || boton.disabled) return;
+    const original = boton.innerHTML;
+    boton.disabled = true;
+    boton.innerHTML = `${GIRANDO}Descargando…`;
+    if (destino) destino.innerHTML = '<p class="ayuda">Puede tardar unos segundos: el programa pide los documentos de uno en uno, con pausa.</p>';
+    ocupados++;
+    try {
+      const j = await api(`/api/descargar?id=${encodeURIComponent(r.id)}`);
+      const hay = j.resultados.some((x) => x.estado === 'descargado');
+      if (destino) destino.innerHTML = `<ul class="lista-res">${j.resultados.map((x) => { const [t, c] = ESTADOS[x.estado] ?? [x.estado, 'neutro']; return `<li><span class="ins ${c}">${esc(t)}</span><span><strong>${esc(x.documento)}</strong>: ${esc(x.detalle)}</span></li>`; }).join('')}</ul>${hay ? `<div class="botones">${BOTON_ACTUALIZAR('Actualizar el panel', ' data-pestana="pliegos"')}</div>` : ''}`;
+      if (hay) avisarCambio(r);
+    } catch (e) {
+      if (destino) destino.innerHTML = caja('peligro', `<p><strong>No se pudo descargar.</strong> ${esc(e.message)}</p>`);
+    } finally {
+      ocupados--;
+      if (boton.isConnected) { boton.disabled = false; boton.innerHTML = original; }
+    }
+  }
+  async function buscarEnDescargas() {
+    if (!SERVIDOR) return soloLectura('buscar los pliegos en Descargas');
+    const boton = $('buscar-descargas'), destino = $('resultado-bandeja');
+    if (boton.disabled) return;
+    const original = boton.innerHTML;
+    boton.disabled = true;
+    boton.innerHTML = `${GIRANDO}Buscando…`;
+    destino.innerHTML = '';
+    ocupados++;
+    try {
+      const j = await api('/api/buscar-descargas');
+      const r = j.resultados;
+      const importados = r.filter((x) => x.estado === 'importado');
+      const yaEstaban = r.filter((x) => x.estado === 'ya_estaba').length;
+      const aMirar = r.filter((x) => x.estado !== 'ya_estaba');
+      const NOMBRE = { importado: ['Incorporado', 'ok'], ambiguo: ['Revisar', 'aviso'], error: ['Error', 'peligro'] };
+      destino.innerHTML = caja(importados.length ? 'ok' : 'aviso', `<p class="aviso-titulo">${importados.length ? `${plural(importados.length, 'PDF incorporado', 'PDF incorporados')}` : 'Ningún PDF nuevo'}</p>
+        <p>Carpeta revisada: <code>${esc(j.carpeta)}</code>.${yaEstaban ? ` ${plural(yaEstaban, 'pliego ya estaba', 'pliegos ya estaban')} en el sistema.` : ''}</p>
+        ${aMirar.length ? `<ul class="lista-res">${aMirar.map((x) => { const [t, c] = NOMBRE[x.estado] ?? [x.estado, 'neutro']; return `<li><span class="ins ${c}">${esc(t)}</span><span><strong>${esc(x.archivo)}</strong>${x.expediente ? ` → ${esc(x.expediente)}` : ''}: ${esc(x.detalle)}</span></li>`; }).join('')}</ul>` : ''}
+        ${importados.length ? `<div class="botones">${BOTON_ACTUALIZAR()}</div>` : '<p>Si descargaste un pliego con otro nombre, súbelo con «Agregar PDF» en su ficha.</p>'}`);
+    } catch (e) {
+      destino.innerHTML = caja('peligro', `<p><strong>No se pudo buscar.</strong> ${esc(e.message)}</p>`);
+    } finally {
+      ocupados--;
+      boton.disabled = false;
+      boton.innerHTML = original;
+    }
+  }
+
+  // ---------- buscar licitaciones nuevas ----------
+  const tablaFuentesBusqueda = (res) => `<div class="tabla-desplazable"><table class="tabla-simple"><caption class="sr">Resultado por fuente</caption>
+    <thead><tr><th scope="col">Fuente</th><th scope="col" class="der">Leídas</th><th scope="col" class="der">Nuevas</th><th scope="col" class="der">Actualizadas</th></tr></thead>
+    <tbody>${res.fuentes.map((f) => `<tr><td>${esc(f.nombre ?? f.fuente)}${f.error ? `<div class="error-texto">${icono('error')} ${esc(f.error)}</div>` : ''}</td><td class="der num">${entero(f.entradas)}</td><td class="der num"><strong>${entero(f.nuevas)}</strong></td><td class="der num">${entero(f.actualizadas)}</td></tr>`).join('')}</tbody></table></div>`;
+  const botonJornada = (f) => (f === meta.fecha
+    ? BOTON_ACTUALIZAR(`Actualizar la jornada del ${fecha(f)}`)
+    : `<button type="button" class="boton pequeno" data-accion="jornada" data-fecha="${esc(f)}">Ver la jornada del ${fecha(f)}</button>`);
+  async function buscarNuevas() {
+    if (!SERVIDOR) return soloLectura('buscar licitaciones nuevas');
+    const boton = $('buscar-nuevas');
+    if (boton.disabled) return;
+    const original = boton.innerHTML;
+    boton.disabled = true;
+    boton.innerHTML = `${GIRANDO}<span class="texto-largo">Buscando…</span><span class="texto-corto">Buscando…</span>`;
+    ocupados++;
+    aviso({ id: 'busqueda', tipo: 'info', cargando: true, desplazar: true, titulo: 'Buscando licitaciones nuevas en las fuentes oficiales…',
+      html: `<p>Se consultan las fuentes de una en una y con pausa, así que puede tardar un par de minutos. Tiempo: <span class="num" data-desde="${Date.now()}">0:00</span></p>` });
+    try {
+      const { resultado: res } = await api('/api/buscar-nuevas');
+      const nuevas = res.fuentes.reduce((s, f) => s + (f.nuevas ?? 0), 0);
+      const actualizadas = res.fuentes.reduce((s, f) => s + (f.actualizadas ?? 0), 0);
+      const fallidas = res.fuentes.filter((f) => f.error).length;
+      try { sessionStorage.setItem('radar-ultima-busqueda', JSON.stringify(res)); } catch { /* sin almacenamiento */ }
+      const fechas = [...res.porFecha].sort((a, b) => simple(b.fecha, a.fecha));
+      aviso({ id: 'busqueda', tipo: fallidas === res.fuentes.length && res.fuentes.length ? 'peligro' : fallidas ? 'aviso' : 'ok',
+        titulo: nuevas ? `${plural(nuevas, 'licitación nueva', 'licitaciones nuevas')}${actualizadas ? ` y ${plural(actualizadas, 'actualizada', 'actualizadas')}` : ''}` : `No hay licitaciones nuevas${actualizadas ? ` (${plural(actualizadas, 'actualizada', 'actualizadas')})` : ''}`,
+        html: `${res.deCache
+          ? `<p>La última consulta fue hace menos de 15 minutos (a las ${esc(horaDe(res.consultado))}), así que se muestra ese resultado en lugar de volver a preguntar a las fuentes.</p>`
+          : `<p>Consultado a las ${esc(horaDe(res.consultado))}.${fallidas ? ` ${plural(fallidas, 'fuente ha', 'fuentes han')} dado error: se volverá a intentar en la próxima búsqueda.` : ''}</p>`}
+          ${(() => { const antiguas = res.fuentes.reduce((s, f) => s + (f.antiguas ?? 0), 0); return antiguas
+            ? `<p class="suave">Además, el feed traía ${plural(antiguas, 'cambio', 'cambios')} de licitaciones publicadas hace más de 10 días (adjudicaciones, correcciones…). No se muestran como nuevas.</p>` : ''; })()}
+          ${tablaFuentesBusqueda(res)}
+          ${fechas.length ? `<div class="tabla-desplazable"><table class="tabla-simple"><caption class="sr">Licitaciones por jornada</caption>
+            <thead><tr><th scope="col">Jornada</th><th scope="col" class="der">Licitaciones</th><th scope="col" class="der">Informática</th><th scope="col" class="der">Informática hasta 70.000 €</th><th scope="col"><span class="sr">Abrir</span></th></tr></thead>
+            <tbody>${fechas.map((p) => `<tr><td class="num">${esc(fechaJornada(p.fecha))}</td><td class="der num">${entero(p.total)}</td><td class="der num">${entero(p.informatica)}</td><td class="der num"><strong>${entero(p.informaticaHasta70k)}</strong></td><td>${botonJornada(p.fecha)}</td></tr>`).join('')}</tbody></table></div>` : ''}`,
+        acciones: BOTON_ACTUALIZAR('Actualizar') });
+      pintarHora(res.consultado);
+      pintarUltimaBusqueda();
+    } catch (e) {
+      aviso({ id: 'busqueda', tipo: 'peligro', titulo: 'No se pudo buscar licitaciones nuevas', html: `<p>${esc(e.message)}</p>` });
+    } finally {
+      ocupados--;
+      boton.disabled = false;
+      boton.innerHTML = original;
+    }
+  }
+  function irAJornada(f) {
+    if (!f) return;
+    if (f === meta.fecha) return location.reload();
+    location.href = `/?fecha=${encodeURIComponent(f)}${hashActual({ sinFicha: true })}`;
+  }
+
+  // ---------- analizar con IA ----------
+  const analisis = new Map();
+  function htmlIA(r) {
+    const etiqueta = r.ficha ? 'Volver a analizar con IA' : 'Analizar con IA';
+    if (!r.ficha && !r.pliegosRecibidos?.length) return '<p class="ayuda">Cuando los PDF del pliego estén en el sistema, podrás analizarlos con IA para preparar la ficha.</p>';
+    if (!IA.disponible) return `<button type="button" class="boton" disabled aria-describedby="ia-motivo">${icono('ia')}${etiqueta}</button><p class="ayuda" id="ia-motivo">${icono('info')} ${esc(IA.motivo || 'El análisis con IA no está disponible en este momento.')}</p>`;
+    const a = analisis.get(r.id), k = r._i;
+    if (!a) return `<p style="margin-top:0">La IA lee los PDF y prepara la ficha con la cita y la página de cada dato.${r.ficha ? ' La ficha actual se sustituirá por la nueva.' : ''}</p>
+      <button type="button" class="boton primario" data-accion="ia-iniciar" data-r="${k}">${icono('ia')}${etiqueta}</button>
+      <p class="ayuda">Antes de empezar verás cuánto cuesta. No se gasta nada hasta que lo confirmes.</p>`;
+    if (a.fase === 'estimando') return `<p class="estado-op" tabindex="-1" data-foco>${GIRANDO}Calculando cuántas páginas hay y cuánto costaría…</p>`;
+    if (a.fase === 'confirmar') {
+      const x = a.estimacion;
+      return `<div class="confirmacion" role="group" aria-labelledby="ia-pregunta">
+        <p class="confirmacion-pregunta" id="ia-pregunta" tabindex="-1" data-foco>Analizar ${plural(x.paginas, 'página', 'páginas')} con IA cuesta entre ${usd(x.costeUsd?.min)} y ${usd(x.costeUsd?.max)} USD. ¿Continuar?</p>
+        ${x.documentos?.length ? `<ul class="lista-res">${x.documentos.map((d) => `<li>${icono('documento')}<span>${esc(DOC_CORTO[d.tipo] ?? d.tipo)}: ${plural(d.paginas, 'página', 'páginas')}</span></li>`).join('')}</ul>` : ''}
+        <p class="ayuda">Modelo: <code>${esc(x.modelo ?? IA.modelo)}</code>. Tarda entre 1 y 3 minutos.${r.ficha ? ' La ficha actual se sustituirá por la nueva.' : ''}</p>
+        <div class="botones"><button type="button" class="boton primario" data-accion="ia-confirmar" data-r="${k}">${icono('ia')}Sí, analizar</button><button type="button" class="boton" data-accion="ia-cancelar" data-r="${k}">Cancelar</button></div></div>`;
+    }
+    if (a.fase === 'analizando') return `<div class="progreso" tabindex="-1" data-foco>
+        <div class="progreso-cab">${GIRANDO}<strong>Analizando los pliegos con IA…</strong><span class="reloj num" data-desde="${a.inicio}" aria-hidden="true">${mmss((Date.now() - a.inicio) / 1000)}</span></div>
+        <div class="barra-indef" aria-hidden="true"><span></span></div>
+        <p class="ayuda" data-tarde="${a.inicio}">Suele tardar entre 1 y 3 minutos. Puedes seguir usando el panel, pero no cierres esta ventana ni el programa local.</p></div>`;
+    if (a.fase === 'hecho') {
+      const v = a.resultado.validacion ?? { errores: [], avisos: [] };
+      return `<div tabindex="-1" data-foco>${caja(v.errores.length ? 'aviso' : 'ok', `<p class="aviso-titulo">Análisis terminado</p>
+          <p>${v.errores.length ? `La ficha nueva tiene ${plural(v.errores.length, 'error', 'errores')} de validación: revísala antes de usarla.` : 'La ficha nueva ha pasado la validación.'} Coste: ${usd(a.resultado.costeUsd)} USD.</p>
+          ${v.errores.length ? `<ul>${v.errores.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+          ${v.avisos?.length ? `<p><strong>${plural(v.avisos.length, 'aviso', 'avisos')}:</strong></p><ul>${v.avisos.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}`)}
+        <div class="botones">${BOTON_ACTUALIZAR('Actualizar para ver la ficha', ' data-pestana="ficha"')}</div></div>`;
+    }
+    return `<div tabindex="-1" data-foco>${caja('peligro', `<p class="aviso-titulo">No se pudo ${a.paso === 'estimar' ? 'calcular el coste' : 'completar el análisis'}</p><p>${esc(a.error)}</p>`)}
+      <div class="botones"><button type="button" class="boton" data-accion="ia-iniciar" data-r="${k}">${icono('actualizar')}Intentar de nuevo</button></div></div>`;
+  }
+  function pintarIA(r, foco = false) {
+    const zona = $('ia-zona');
+    if (!zona || fichaAbierta !== r) return;
+    zona.innerHTML = htmlIA(r);
+    if (foco) zona.querySelector('[data-foco], button')?.focus();
+  }
+  async function iaIniciar(r) {
+    if (!IA?.disponible || ['estimando', 'analizando'].includes(analisis.get(r.id)?.fase)) return;
+    const a = { fase: 'estimando' };
+    analisis.set(r.id, a);
+    pintarIA(r, true);
+    try {
+      a.estimacion = await api(`/api/estimar?id=${encodeURIComponent(r.id)}`);
+      a.fase = 'confirmar';
+    } catch (e) { Object.assign(a, { fase: 'error', paso: 'estimar', error: e.message }); }
+    pintarIA(r, true);
+  }
+  async function iaConfirmar(r) {
+    const a = analisis.get(r.id);
+    if (!a || a.fase !== 'confirmar') return;
+    Object.assign(a, { fase: 'analizando', inicio: Date.now() });
+    ocupados++;
+    pintarIA(r, true);
+    try {
+      a.resultado = await api(`/api/analizar?id=${encodeURIComponent(r.id)}`);
+      a.fase = 'hecho';
+      avisarCambio(r);
+    } catch (e) { Object.assign(a, { fase: 'error', paso: 'analizar', error: e.message }); }
+    finally { ocupados--; }
+    if (fichaAbierta === r) pintarIA(r, true);
+    else aviso({ id: 'ia-' + r._i, tipo: a.fase === 'hecho' ? 'ok' : 'peligro', titulo: `${a.fase === 'hecho' ? 'Análisis con IA terminado' : 'El análisis con IA ha fallado'}: ${esc(r.expediente ?? r.titulo.slice(0, 60))}`,
+      acciones: `<button type="button" class="boton pequeno" data-accion="abrir" data-r="${r._i}" data-pestana="pliegos">Ver el resultado</button>` });
+  }
+  function iaCancelar(r) { analisis.delete(r.id); pintarIA(r, true); }
+
+  // ---------- navegación: vistas y dirección (#ver=...&filtros...&ficha=...) ----------
+  const VERES = ['resumen', 'licitaciones', 'pendientes', 'fuentes'];
+  const TITULOS = { resumen: 'Resumen', licitaciones: 'Licitaciones', pendientes: 'Pendientes', fuentes: 'Fuentes' };
+  function leerHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const conFiltros = CAMPOS.some((c) => p.has(c));
+    const ver = VERES.includes(p.get('ver')) ? p.get('ver') : conFiltros ? 'licitaciones' : 'resumen';
+    const f = p.has('ver') || conFiltros ? { ...BASE, ...Object.fromEntries(CAMPOS.filter((c) => p.has(c)).map((c) => [c, p.get(c)])) } : { ...INICIAL };
+    const o = p.get('orden') === 'cierre' ? 'cierre-asc' : p.get('orden');
+    return { ver, f, orden: ORDENES.some(([v]) => v === o) ? o : 'cierre-asc', ficha: p.get('ficha'), pestana: p.get('pestana') ?? 'resumen' };
+  }
+  function hashActual({ sinFicha = false } = {}) {
+    const f = filtros();
+    const conFicha = !sinFicha && fichaAbierta;
+    if (estado.ver === 'resumen' && CAMPOS.every((c) => f[c] === INICIAL[c]) && estado.orden === 'cierre-asc' && !conFicha) return '';
+    const p = new URLSearchParams({ ver: estado.ver });
+    for (const c of CAMPOS) if (f[c] !== BASE[c]) p.set(c, f[c]);
+    if (estado.orden !== 'cierre-asc') p.set('orden', estado.orden);
+    if (conFicha) { p.set('ficha', fichaAbierta.id); if (pestana !== 'resumen') p.set('pestana', pestana); }
+    return '#' + p.toString();
+  }
+  function guardarHash(nuevo = false) {
+    const h = hashActual();
+    if (h === location.hash || (!h && !location.hash)) return;
+    try { history[nuevo ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + h); } catch { /* file:// en algunos navegadores */ }
+  }
+  function mostrarVista(ver, { foco = false } = {}) {
+    estado.ver = ver;
+    for (const v of VERES) $('vista-' + v).hidden = v !== ver;
+    for (const a of document.querySelectorAll('#nav a')) { if (a.dataset.ver === ver) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    document.title = `${TITULOS[ver]} · Radar de licitaciones · ${fecha(meta.fecha)}`;
+    if (foco) $('h-' + ver).focus({ preventScroll: true });
+    cerrarMenu(false);
+  }
+  function irA(ver, { f, orden } = {}) {
+    if (!VERES.includes(ver)) return;
+    if (f) { ponerFiltros({ ...BASE, ...f }); estado.limite = PAGINA; }
+    if (orden) estado.orden = orden;
+    if (f || orden) pintarLicitaciones();
+    mostrarVista(ver, { foco: true });
+    guardarHash(true);
+    window.scrollTo(0, 0);
+  }
+  function aplicarEnlace() {
+    const h = leerHash();
+    ponerFiltros(h.f);
+    estado.orden = h.orden;
+    estado.limite = PAGINA;
+    pintarLicitaciones();
+    mostrarVista(h.ver);
+    const r = h.ficha ? porId.get(h.ficha) : null;
+    if (r && fichaAbierta !== r) abrir(r, { lista: h.ver === 'licitaciones' ? actuales : undefined, pestana: h.pestana });
+    else if (r && h.pestana !== pestana) mostrarPestana(h.pestana);
+    else if (!r && fichaAbierta) cerrarFicha();
+  }
+  window.addEventListener('hashchange', aplicarEnlace);
+  window.addEventListener('popstate', aplicarEnlace);
+
+  // ---------- menú en el móvil ----------
+  const movil = matchMedia('(max-width: 819.98px)');
+  function abrirMenu() {
+    if (!movil.matches) return;
+    $('lateral').classList.add('abierta');
+    $('velo').hidden = false;
+    $('abrir-menu').setAttribute('aria-expanded', 'true');
+    $('contenido').inert = true;
+    $('nav').querySelector('[aria-current=page]')?.focus();
+  }
+  function cerrarMenu(devolverFoco = false) {
+    if (!$('lateral').classList.contains('abierta')) return;
+    $('lateral').classList.remove('abierta');
+    $('velo').hidden = true;
+    $('abrir-menu').setAttribute('aria-expanded', 'false');
+    $('contenido').inert = false;
+    if (devolverFoco) $('abrir-menu').focus();
+  }
+  movil.addEventListener('change', () => cerrarMenu(false));
+
+  // ---------- eventos ----------
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-accion]');
+    if (!el) return;
+    const r = el.dataset.r != null ? registros[+el.dataset.r] : null;
+    switch (el.dataset.accion) {
+      case 'ir': e.preventDefault(); return irA(el.dataset.ver, { f: el.dataset.f != null ? Object.fromEntries(new URLSearchParams(el.dataset.f)) : undefined, orden: el.dataset.orden });
+      case 'abrir': return abrir(r, { lista: listas[el.dataset.lista], pestana: el.dataset.pestana });
+      case 'pestana': return mostrarPestana(el.dataset.pestana, true);
+      case 'recargar': return recargar(el);
+      case 'jornada': return irAJornada(el.dataset.fecha);
+      case 'cerrar-aviso': el.closest('.aviso')?.remove(); return $('principal').focus({ preventScroll: true });
+      case 'descargar': return descargarAuto(r, el, $(el.dataset.destino));
+      case 'subir': return subirArchivos(r);
+      case 'ia-iniciar': return iaIniciar(r);
+      case 'ia-confirmar': return iaConfirmar(r);
+      case 'ia-cancelar': return iaCancelar(r);
+      case 'quitar-filtro': control(el.dataset.campo).value = BASE[el.dataset.campo]; estado.limite = PAGINA; pintarLicitaciones(); guardarHash(false); return $('alternar-filtros').focus();
+      case 'quitar-filtros': ponerFiltros(BASE); estado.limite = PAGINA; pintarLicitaciones(); guardarHash(false); return $('f-texto').focus();
+      case 'quitar-seleccion': seleccion.clear(); return pintarSeleccion();
+      case 'menu-abrir': return abrirMenu();
+      case 'menu-cerrar': return cerrarMenu(true);
+      default:
+    }
+  });
+  $('buscar-nuevas').addEventListener('click', buscarNuevas);
+  $('buscar-descargas').addEventListener('click', buscarEnDescargas);
+  $('jornada').addEventListener('change', (e) => { if (e.target.id === 'jornada-sel') irAJornada(e.target.value); });
+
+  $('vistas').innerHTML = VISTAS.map((v) => `<button type="button" class="vista-rapida" data-vista="${v.id}" aria-pressed="false">${esc(v.nombre)} <span class="contador">${entero(cuenta(v.f))}</span></button>`).join('');
+  $('vistas').addEventListener('click', (e) => {
+    const b = e.target.closest('.vista-rapida');
+    if (!b) return;
+    ponerFiltros({ ...BASE, ...VISTAS.find((v) => v.id === b.dataset.vista).f });
+    estado.limite = PAGINA;
+    pintarLicitaciones();
+    guardarHash(false);
+  });
+  let espera = 0;
+  for (const c of CAMPOS) control(c).addEventListener(c === 'texto' ? 'input' : 'change', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { estado.limite = PAGINA; pintarLicitaciones(); guardarHash(false); }, c === 'texto' ? 150 : 0);
+  });
+  $('orden').addEventListener('change', () => { estado.orden = $('orden').value; pintarLicitaciones(); guardarHash(false); });
+  $('alternar-filtros').addEventListener('click', () => { estado.filtrosAbiertos = !estado.filtrosAbiertos; $('filtros').hidden = !estado.filtrosAbiertos; $('alternar-filtros').setAttribute('aria-expanded', String(estado.filtrosAbiertos)); });
+  $('csv').addEventListener('click', csv);
+  $('tabla').querySelector('thead').addEventListener('click', (e) => {
+    const th = e.target.closest('th[data-orden]');
+    if (!th) return;
+    const [campo, dir] = estado.orden.split('-');
+    estado.orden = `${th.dataset.orden}-${campo === th.dataset.orden && dir === 'asc' ? 'desc' : 'asc'}`;
+    pintarLicitaciones();
+    guardarHash(false);
+    th.querySelector('button').focus();
+  });
+  $('sel-todas').addEventListener('change', (e) => {
+    for (const r of actuales) { if (e.target.checked) seleccion.add(r.id); else seleccion.delete(r.id); }
+    pintarSeleccion();
+  });
+  $('filas').addEventListener('change', (e) => {
+    if (!e.target.classList.contains('sel')) return;
+    const r = actuales[+e.target.dataset.i];
+    if (e.target.checked) seleccion.add(r.id); else seleccion.delete(r.id);
+    pintarSeleccion();
+  });
+  $('filas').addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-i]');
+    if (!tr || e.target.closest('input, a, label')) return;
+    abrir(actuales[+tr.dataset.i], { lista: actuales });
+  });
+  $('filas').addEventListener('keydown', (e) => {
+    if (!e.target.classList.contains('abrir') || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    const botones = [...$('filas').querySelectorAll('.abrir')];
+    const i = botones.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+    if (botones[i]) { e.preventDefault(); botones[i].focus(); }
+  });
+  $('mas').addEventListener('click', (e) => {
+    if (e.target.closest('#ver-mas') == null) return;
+    const antes = estado.limite;
+    estado.limite += PAGINA;
+    pintarLicitaciones();
+    $('filas').querySelectorAll('.abrir')[antes]?.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('lateral').classList.contains('abierta')) { cerrarMenu(true); return; }
+    const escribiendo = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName ?? '');
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !escribiendo && !$('ficha').open) {
+      e.preventDefault();
+      if (estado.ver !== 'licitaciones') irA('licitaciones');
+      $('f-texto').focus();
+    }
+  });
+
+  // ---------- arranque ----------
+  $('sub-resumen').textContent = `${fechaLarga(meta.fecha)} · ${plural(registros.length, 'licitación', 'licitaciones')} de ${meta.fuentes.join(' y ')}`;
+  pintarCabecera();
+  pintarResumen();
+  pintarPendientes();
+  pintarFuentes();
+  aplicarEnlace();
+  if (SERVIDOR) {
+    setInterval(() => { if (!document.hidden) comprobarConexion(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) comprobarConexion(); });
+  }
+})();
+</script>
+</body>
+</html>

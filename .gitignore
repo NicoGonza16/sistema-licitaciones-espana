@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Ajustes personales de Claude Code de cada persona (los compartidos van en .claude/settings.json)
+.claude/settings.local.json
+
+# Datos descargados (ATOM, ZIP, PDF de pliegos): pesan mucho y se regeneran
+datos/
+pliegos/
+
+# Fixtures pequeños para pruebas sí van al repositorio
+!pruebas/fixtures/

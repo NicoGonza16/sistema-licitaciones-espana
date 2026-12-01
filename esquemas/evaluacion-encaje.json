@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "recomendacion": {
+      "type": "string",
+      "enum": [
+        "presentarse",
+        "revisar",
+        "descartar"
+      ]
+    },
+    "motivo": {
+      "type": "string",
+      "description": "Dos o tres frases"
+    },
+    "cumple": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requisito": {
+            "type": "string"
+          },
+          "evidencia": {
+            "type": "string",
+            "description": "Dato del perfil que lo cumple"
+          }
+        },
+        "required": [
+          "requisito",
+          "evidencia"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "falta": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requisito": {
+            "type": "string"
+          },
+          "comoResolverlo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "requisito",
+          "comoResolverlo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "riesgos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "recomendacion",
+    "motivo",
+    "cumple",
+    "falta",
+    "riesgos"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}

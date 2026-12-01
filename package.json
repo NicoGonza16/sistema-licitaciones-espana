@@ -1,0 +1,27 @@
+{
+  "name": "sistema-licitaciones-espana",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Detección diaria de licitaciones públicas, lectura de pliegos con IA y avisos de plazos",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"pruebas/**/*.test.ts\"",
+    "esquemas": "node scripts/exportar-esquemas.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "fast-xml-parser": "^5.12.1",
+    "pdfjs-dist": "^6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

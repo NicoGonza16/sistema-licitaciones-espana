@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "fecha": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "provisional",
+        "verificado"
+      ]
+    },
+    "criterio": {
+      "type": "object",
+      "properties": {
+        "tema": {
+          "type": "string"
+        },
+        "importeMaximoSinIva": {
+          "type": "number"
+        },
+        "fechaCuenta": {
+          "type": "string",
+          "description": "Qué fecha cuenta como \"publicada ese día\""
+        },
+        "fuentesCubiertas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "tema",
+        "importeMaximoSinIva",
+        "fechaCuenta",
+        "fuentesCubiertas"
+      ],
+      "additionalProperties": false
+    },
+    "notas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "licitaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "principal",
+              "frontera"
+            ]
+          },
+          "fuente": {
+            "type": "string",
+            "enum": [
+              "placsp_perfiles",
+              "placsp_agregadas",
+              "ted",
+              "boe",
+              "galicia",
+              "otra"
+            ],
+            "description": "Conector que debe encontrarla"
+          },
+          "expediente": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "Por qué está en este nivel"
+          },
+          "pliegosNoDisponibles": {
+            "description": "Si los pliegos (o parte) no se pueden conseguir, por qué. null si están o se pueden descargar",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "idOrigen": {
+            "type": "string"
+          },
+          "organo": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "enlace": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "presupuestoSinIva": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "nivel",
+          "fuente",
+          "expediente",
+          "motivo",
+          "pliegosNoDisponibles",
+          "idOrigen",
+          "organo",
+          "titulo",
+          "enlace",
+          "presupuestoSinIva"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "fecha",
+    "estado",
+    "criterio",
+    "notas",
+    "licitaciones"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}

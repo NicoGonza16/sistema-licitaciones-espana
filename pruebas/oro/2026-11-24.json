@@ -1,0 +1,239 @@
+{
+  "fecha": "2026-11-24",
+  "estado": "provisional",
+  "criterio": {
+    "tema": "Desarrollo web, software e inteligencia artificial",
+    "importeMaximoSinIva": 70000,
+    "fechaCuenta": "Primer anuncio de licitación (DOC_CN) en el perfil del contratante el 24/11/2026",
+    "fuentesCubiertas": [
+      "placsp_perfiles",
+      "placsp_agregadas"
+    ]
+  },
+  "notas": [
+    "Revisada el 2026-11-28 con los datos del feed (título, lotes, CPV, importes), sin leer los pliegos. Sigue siendo provisional hasta comprobarla con los PCAP y PPT.",
+    "Niveles: principal = software (desarrollo, mantenimiento, SaaS o licencias) o IA; frontera = mixto con hardware o telecomunicaciones, o servicio digital que no es software. El hardware solo (portátiles, megafonía, cabinas de discos) queda fuera.",
+    "Perfiles (placsp_perfiles): 414 licitaciones con primer anuncio de licitación el 24/11. Plataformas agregadas (placsp_agregadas, ZIP de noviembre): 161. Se repasaron a mano los títulos de las 144 de agregadas que no pasan el filtro automático.",
+    "Dos casos que el filtro por CPV y palabras clave no detecta y se añadieron a mano: 300/2026/00590 (clubs de lectura) y 2026-02 (Mobility Lab). Son los que el clasificador con IA debe recuperar.",
+    "26/ANT/54046 (Toad), 55027/2026 (EUROCOP) y CP00155/2026 encajan por tema e importe, pero quedan fuera: su primer anuncio de licitación es anterior al 24/11 (republicadas).",
+    "En agregadas, el feed no trae el importe con IVA, y el procedimiento sale a menudo como \"Otros\"."
+  ],
+  "licitaciones": [
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "2026-065",
+      "motivo": "SaaS de gestión de recursos humanos y nóminas (A3NNUVA) con mantenimiento",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009401",
+      "organo": "Gerencia Calviá 2000",
+      "titulo": "Contrato mixto de suministro en modalidad SAAS de la aplicación de gestión de recursos humanos y nóminas A3NNUVA y servicio de mantenimiento",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=OBl0NRQx0YEmMOlAXxDEjw%3D%3D",
+      "presupuestoSinIva": 60450
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "300/2026/00590",
+      "motivo": "Plataforma de clubs de lectura virtuales con licencias de ebooks. El filtro no la detecta: añadida a mano",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009879",
+      "organo": "Área de Gobierno de Cultura, Turismo y Deporte",
+      "titulo": "Contrato de suministro de una plataforma para la gestión de clubs de lectura virtuales y las licencias de ebooks necesarias para su desarrollo",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D",
+      "presupuestoSinIva": 28820.96
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "2026000129/SERV/HAC",
+      "motivo": "Mantenimiento del sistema de control de presencia y de las tabletas de firma",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21008927",
+      "organo": "Concejalía Delegada de Modernización Administrativa y Digitalización del Ayuntamiento de Burgos",
+      "titulo": "Servicio de mantenimiento del sistema de control de presencia y de las tabletas de firma electrónica biométrica",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D",
+      "presupuestoSinIva": 25200
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "310/26",
+      "motivo": "Licencias de DocuWare y bolsa de horas técnicas",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009809",
+      "organo": "Junta de Gobierno del Ayuntamiento de Santander",
+      "titulo": "Suministro de Licencias DocuWare y bolsa de horas para actuaciones técnicas de la plataforma.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D",
+      "presupuestoSinIva": 23170
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "2026CONTRA000112",
+      "motivo": "Licencias de Autodesk AEC",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009461",
+      "organo": "Teniente de Alcalde de Contratación del Ayuntamiento de Antequera",
+      "titulo": "La  adquisición de tres licencias de Autodesk Architecture, Engineering and Construcction Collection, para el departamento de Urbanismo del Ayuntamiento de Antequera, con una vigencia de tres años, así como el servicio de soporte técnico necesario para su instalación y mantenimiento durante dicho periodo.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qyvu%2BZ7rojcaF6cS8TCh%2FA%3D%3D",
+      "presupuestoSinIva": 33600
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_perfiles",
+      "expediente": "26/ANT/59252",
+      "motivo": "Licencia de ChemDraw",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009788",
+      "organo": "Rectorado de la Universidad de Sevilla",
+      "titulo": "Suministro final de la licencia Signals ChemDraw University Edition Medium 151 a 300 usuarios con cobertura de servicios de mantenimiento y soporte, siendo necesaria para la docencia en la Universidad de Sevilla.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QbMA4HVOSVV9PLkba5eRog%3D%3D",
+      "presupuestoSinIva": 21098
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "CONMIX-0310/2026",
+      "motivo": "Digitalización y clasificación de documentos con IA, y chatbot con IA generativa para la intranet",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997668",
+      "organo": "Ajuntament de Reus",
+      "titulo": "L’objecte del contracte és el subministrament d’un sistema de digitalització i classificació automàtica de documents de l’arxiu en paper de recursos humans (RRHH) i d’un xatbot per l’espai laboral. L’objecte del contracte inclou el següent: - Subministrament d’un sistema de digitalització i classificació automatitzat de documents en format paper de l’arxiu de RRHH usant IA i garantir el seu funcionament i suport tècnic al núvol durant 1 any fins que finalitzi el procés de digitalització que farà el personal de RRHH. - Subministrament d’un Assistent Virtual web o Xatbot conversacional integrat a l’espai laboral de la intranet municipal per realitzar consultes sobre la normativa, instruccions i conveni laboral, explotant de forma intel·ligent la documentació prèviament carregada usant IA Generativa.",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/d1a0b606-81fb-462d-b1c7-4766eb3b33f6/300948441",
+      "presupuestoSinIva": 28181.76
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "006_26001719",
+      "motivo": "Oficina técnica de proyectos web y soluciones digitales. Ojo: el valor estimado es de 278.178,24 €",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997736",
+      "organo": "Institut de Cultura de Barcelona",
+      "titulo": "Les prestacions consisteixen en el servei d’oficina tècnica especialitzada per donar suport a la planificació, coordinació i seguiment dels projectes web impulsats per l’Institut de Cultura de Barcelona (ICUB), així com per aportar capacitat d’anàlisi i suport tècnic en la definició de solucions tecnològiques en l’àmbit digital.",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/11d02b68-ffda-455e-9986-2ff66b62ef0f/300946888",
+      "presupuestoSinIva": 57953.8
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "8004330008-2026-0011604",
+      "motivo": "Plataforma GLPI en modalidad SaaS, con mantenimiento y soporte",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997641",
+      "organo": "Diputació de Tarragona",
+      "titulo": "L’objecte d’aquest contracte és el subministrament de la plataforma GLPI en modalitat SaaS (Software as a Service), model de distribució on les aplicacions informàtiques s’allotgen al núvol i s’utilitzen a través d’internet, amb la subscripció de les llicències dels productes GLPI i de manteniment i suport per la Diputació de Tarragona i els Consells Comarcals del Camp de Tarragona, Terres de l’Ebre i Baix Penedès.",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/eed8f7af-3fd6-4bdd-b7a7-de98a64f5c05/300948818",
+      "presupuestoSinIva": 57600
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "2611MS04",
+      "motivo": "Renovación de suscripciones de Red Hat",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997733",
+      "organo": "Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)",
+      "titulo": "Renovar per un any més la subscripció de les llicències de RedHat actuals. * 17 Red Hat Enterprise Linux Server, Standard (Physical or Virtual Nodes) * 1 Red Hat JBoss Enterprise Application Platform, 16-Core Standard",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/4f2c6e23-791f-4bcb-abf9-fda32fbc0089/300947898",
+      "presupuestoSinIva": 22000
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "PcPG/2026/829652",
+      "motivo": "Suscripciones del software de dictado Invox. Ojo: el importe sin IVA del feed parece llevar IVA (24.000 × 1,21; valor estimado 24.000 €)",
+      "pliegosNoDisponibles": "La plataforma de Galicia no publica pliegos para esta licitación (revisado a mano el 29/11/2026).",
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997632",
+      "organo": "Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)",
+      "titulo": "AMT-2027-0009: Contratación del suministro de las suscripciones del software comercial para la textualización y el dictado Invox en el Instituto de Medicina Legal de Galicia",
+      "enlace": "https://www.contratosdegalicia.gal/licitacion?N=829652",
+      "presupuestoSinIva": 29040
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "914787/26",
+      "motivo": "Licencias de BIMcollab",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997661",
+      "organo": "Àrea Metropolitana de Barcelona",
+      "titulo": "Contracte administratiu de subministrament consistent en la subscripció de llicencies del programari BIMcollab",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/570d7a9a-2ec6-4a26-89d0-4990beadccff/300948704",
+      "presupuestoSinIva": 32793
+    },
+    {
+      "nivel": "principal",
+      "fuente": "placsp_agregadas",
+      "expediente": "2026/CO_SSUM/0046",
+      "motivo": "Soporte y mantenimiento de licencias CA-PLEX",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997613",
+      "organo": "Ayuntamiento de Vitoria-Gasteiz-Concejala Delegada del Departamento de Modernización de la Administración",
+      "titulo": "Renovación soporte y mantenimiento de 10 licencias perpetuas CA-PLEX",
+      "enlace": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766529/es_doc/index.html",
+      "presupuestoSinIva": 44628.09
+    },
+    {
+      "nivel": "frontera",
+      "fuente": "placsp_perfiles",
+      "expediente": "LIC_000014/2026",
+      "motivo": "Mixto: equipos informáticos y licencia de AutoCAD LT",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009380",
+      "organo": "Consejería Delegada de Servicios Informáticos Local de Menorca, S.A.",
+      "titulo": "Subministrament d´equipament informàtic i llicència d´Autocad LT.",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=xpSApMdhJMvN3k3tjedSGw%3D%3D",
+      "presupuestoSinIva": 15185.56
+    },
+    {
+      "nivel": "frontera",
+      "fuente": "placsp_perfiles",
+      "expediente": "S-04790-2026",
+      "motivo": "Telecomunicaciones: línea de fibra y firewall",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009630",
+      "organo": "Compras de la Corporación de Radio y Televisión Española S.A.",
+      "titulo": "Londres - Linea Internet Fibra y Firewall Protección de Red",
+      "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q7FNF4boseO7JOCXkOhcDg%3D%3D",
+      "presupuestoSinIva": 2434.3
+    },
+    {
+      "nivel": "frontera",
+      "fuente": "placsp_agregadas",
+      "expediente": "962/2026",
+      "motivo": "Mantenimiento de equipos (Huawei, Mitel, HPE SimpliVity, librerías de cintas): sobre todo hardware",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997611",
+      "organo": "Parlamento Vasco-Mesa del Parlamento Vasco",
+      "titulo": "Servicios de mantenimiento de equipos y aplicaciones informáticas",
+      "enlace": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766292/es_doc/index.html",
+      "presupuestoSinIva": 45700
+    },
+    {
+      "nivel": "frontera",
+      "fuente": "placsp_agregadas",
+      "expediente": "PR-2027-50",
+      "motivo": "Servicio de anonimización de documentos: no es software, aunque se puede automatizar con IA",
+      "pliegosNoDisponibles": null,
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997673",
+      "organo": "Departament de la Presidència",
+      "titulo": "Servei de prestació de treballs tècnics de gestió documental especialitzat per anonimitzar dades personals i/o identificatives de documents (resolucions i comunicacions substitutives en matèria de dret d'accés) que s'han de publicar al Portal de la transparència de la Generalitat de Catalunya",
+      "enlace": "https://contractaciopublica.cat/ca/detall-publicacio/c95c7518-40bc-4aed-bf2d-e391ddb591e5/300948211",
+      "presupuestoSinIva": 14235.8
+    },
+    {
+      "nivel": "frontera",
+      "fuente": "placsp_agregadas",
+      "expediente": "2026-02",
+      "motivo": "Comunicación y gestión del entorno digital de Mobility Lab. El filtro no la detecta (CPV 79340000): añadida a mano",
+      "pliegosNoDisponibles": "La carátula (cuadro de características) y los anexos que cita el PCAP no aparecen en la ficha de la plataforma de Euskadi (revisado a mano el 29/11/2026).",
+      "idOrigen": "https://contrataciondelestado.es/sindicacion/PlataformasAgregadasSinMenores/20997692",
+      "organo": "Fundación Vitoria-Gasteiz Araba Mobility Lab-Director Gerente",
+      "titulo": "Contratación del servicio integral de comunicación, difusión y gestión del entorno digital de Mobility Lab Vitoria-Gasteiz, incluyendo la comunicación y diseminación de los proyectos del Programa del Espacio de Datos.",
+      "enlace": "https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso744343/es_doc/index.html",
+      "presupuestoSinIva": 42000
+    }
+  ]
+}

@@ -1,0 +1,1230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "expediente": {
+      "type": "string"
+    },
+    "quePiden": {
+      "type": "object",
+      "properties": {
+        "resumen": {
+          "type": "string",
+          "description": "Objeto del contrato y trabajos, en 3 o 4 líneas"
+        },
+        "trabajos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Trabajos o entregables concretos que pide el PPT"
+        },
+        "lotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "descripcion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "descripcion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "cita": {
+          "type": "object",
+          "properties": {
+            "documento": {
+              "type": "string",
+              "enum": [
+                "PCAP",
+                "PPT",
+                "cuadro_resumen",
+                "anexo",
+                "otro"
+              ]
+            },
+            "pagina": {
+              "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+            }
+          },
+          "required": [
+            "documento",
+            "pagina",
+            "texto"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "resumen",
+        "trabajos",
+        "lotes",
+        "cita"
+      ],
+      "additionalProperties": false
+    },
+    "cuantoPagan": {
+      "type": "object",
+      "properties": {
+        "presupuestoSinIva": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Presupuesto base de licitación sin IVA, en euros"
+        },
+        "presupuestoConIva": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Presupuesto base de licitación con impuestos (IVA, o IGIC en Canarias), en euros"
+        },
+        "valorEstimado": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Valor estimado del contrato, en euros"
+        },
+        "duracion": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Duración del contrato"
+        },
+        "prorrogas": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Prórrogas previstas y su duración"
+        },
+        "formaPago": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Forma y plazos de pago (mensual, por hitos, a la entrega…)"
+        }
+      },
+      "required": [
+        "presupuestoSinIva",
+        "presupuestoConIva",
+        "valorEstimado",
+        "duracion",
+        "prorrogas",
+        "formaPago"
+      ],
+      "additionalProperties": false
+    },
+    "baremo": {
+      "type": "object",
+      "properties": {
+        "criterios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "criterio": {
+                "type": "string"
+              },
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "automatico",
+                  "juicio_de_valor"
+                ],
+                "description": "automatico: se valora con fórmula o de forma objetiva; juicio_de_valor: valoración subjetiva"
+              },
+              "puntos": {
+                "description": "Puntuación máxima del criterio",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "comoSeCalcula": {
+                "type": "string",
+                "description": "Fórmula o forma de valorarlo, tal como la describe el pliego"
+              },
+              "lote": {
+                "description": "Lote al que se aplica; null si es para todos",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cita": {
+                "type": "object",
+                "properties": {
+                  "documento": {
+                    "type": "string",
+                    "enum": [
+                      "PCAP",
+                      "PPT",
+                      "cuadro_resumen",
+                      "anexo",
+                      "otro"
+                    ]
+                  },
+                  "pagina": {
+                    "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "texto": {
+                    "type": "string",
+                    "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                  }
+                },
+                "required": [
+                  "documento",
+                  "pagina",
+                  "texto"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "criterio",
+              "tipo",
+              "puntos",
+              "comoSeCalcula",
+              "lote",
+              "cita"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "puntuacionTotal": {
+          "description": "Suma máxima según el pliego",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "formulaPrecio": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Fórmula exacta de valoración del precio, copiada del pliego"
+        },
+        "bajaTemeraria": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Cuándo una oferta se considera anormalmente baja: umbral, fórmula o remisión legal (art. 149 LCSP, art. 85 RGLCAP)"
+        },
+        "umbralMinimoTecnico": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Puntuación mínima en criterios de juicio de valor para seguir en el procedimiento"
+        }
+      },
+      "required": [
+        "criterios",
+        "puntuacionTotal",
+        "formulaPrecio",
+        "bajaTemeraria",
+        "umbralMinimoTecnico"
+      ],
+      "additionalProperties": false
+    },
+    "cierre": {
+      "type": "object",
+      "properties": {
+        "fecha": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Último día de presentación, AAAA-MM-DD"
+        },
+        "hora": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Hora límite, HH:MM, hora local del órgano"
+        },
+        "dondeSePresenta": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Plataforma o lugar de presentación"
+        },
+        "idiomaOferta": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Idiomas en los que se puede presentar la oferta, según el pliego"
+        }
+      },
+      "required": [
+        "fecha",
+        "hora",
+        "dondeSePresenta",
+        "idiomaOferta"
+      ],
+      "additionalProperties": false
+    },
+    "solvencia": {
+      "type": "object",
+      "properties": {
+        "economica": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Solvencia económica y financiera exigida"
+        },
+        "tecnica": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Solvencia técnica o profesional exigida"
+        },
+        "clasificacion": {
+          "type": "object",
+          "properties": {
+            "valor": {
+              "description": "null si no consta en el pliego",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cita": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "documento": {
+                      "type": "string",
+                      "enum": [
+                        "PCAP",
+                        "PPT",
+                        "cuadro_resumen",
+                        "anexo",
+                        "otro"
+                      ]
+                    },
+                    "pagina": {
+                      "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                    }
+                  },
+                  "required": [
+                    "documento",
+                    "pagina",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Obligatoria si hay valor; null solo cuando valor es null"
+            }
+          },
+          "required": [
+            "valor",
+            "cita"
+          ],
+          "additionalProperties": false,
+          "description": "Clasificación empresarial exigida o admitida (grupo, subgrupo, categoría)"
+        }
+      },
+      "required": [
+        "economica",
+        "tecnica",
+        "clasificacion"
+      ],
+      "additionalProperties": false
+    },
+    "documentacion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "sobre": {
+            "description": "Sobre o archivo electrónico en el que va",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cita": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "documento": {
+                    "type": "string",
+                    "enum": [
+                      "PCAP",
+                      "PPT",
+                      "cuadro_resumen",
+                      "anexo",
+                      "otro"
+                    ]
+                  },
+                  "pagina": {
+                    "description": "Página del PDF, contando desde 1. null si el documento no tiene páginas",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "texto": {
+                    "type": "string",
+                    "description": "Cita literal y breve (una o dos frases) copiada del pliego, sin reformular ni traducir"
+                  }
+                },
+                "required": [
+                  "documento",
+                  "pagina",
+                  "texto"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "nombre",
+          "sobre",
+          "cita"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Documentos que hay que presentar"
+    },
+    "dudas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Contradicciones entre documentos, datos que no cuadran con el anuncio o puntos que debe revisar una persona"
+    }
+  },
+  "required": [
+    "expediente",
+    "quePiden",
+    "cuantoPagan",
+    "baremo",
+    "cierre",
+    "solvencia",
+    "documentacion",
+    "dudas"
+  ],
+  "additionalProperties": false,
+  "description": "Ficha en castellano aunque el pliego esté en catalán, euskera, gallego u otra lengua. Solo el texto de las citas va en el idioma original del pliego",
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}

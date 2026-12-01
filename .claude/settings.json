@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(node --version)",
+      "PowerShell(node --version)",
+      "Bash(npm --version)",
+      "PowerShell(npm --version)",
+      "Bash(node scripts/iniciar.ts *)",
+      "PowerShell(node scripts/iniciar.ts *)",
+      "Bash(node scripts/leer-placsp.ts *)",
+      "PowerShell(node scripts/leer-placsp.ts *)",
+      "Bash(node --max-old-space-size=8192 scripts/leer-placsp.ts *)",
+      "PowerShell(node --max-old-space-size=8192 scripts/leer-placsp.ts *)",
+      "Bash(npm run check)",
+      "PowerShell(npm run check)",
+      "Bash(npm test)",
+      "PowerShell(npm test)"
+    ],
+    "deny": [
+      "Read(/.env)",
+      "Edit(/.env)",
+      "WebFetch(domain:contrataciondelestado.es)",
+      "WebFetch(domain:contrataciondelsectorpublico.gob.es)"
+    ]
+  }
+}

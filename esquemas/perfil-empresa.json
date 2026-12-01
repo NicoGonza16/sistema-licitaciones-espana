@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "volumenAnualNegocio": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ejercicio": {
+            "type": "number"
+          },
+          "importe": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ejercicio",
+          "importe"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "trabajosRealizados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string"
+          },
+          "cliente": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "clientePublico": {
+            "type": "boolean"
+          },
+          "importe": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "anio": {
+            "type": "number"
+          },
+          "cpv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "descripcion",
+          "cliente",
+          "clientePublico",
+          "importe",
+          "anio",
+          "cpv"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clasificaciones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Clasificación empresarial: grupo, subgrupo y categoría"
+    },
+    "certificaciones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ISO 9001, ISO 27001, ENS…"
+    },
+    "medios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Personal y perfiles disponibles para ejecutar contratos"
+    },
+    "cpvInteres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "importeMaximo": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "ambitos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Zonas o administraciones donde quiere presentarse"
+    },
+    "notas": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "nombre",
+    "volumenAnualNegocio",
+    "trabajosRealizados",
+    "clasificaciones",
+    "certificaciones",
+    "medios",
+    "cpvInteres",
+    "importeMaximo",
+    "ambitos",
+    "notas"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}

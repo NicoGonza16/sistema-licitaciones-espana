@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "si",
+        "no",
+        "dudoso"
+      ],
+      "description": "si: desarrollo web, software o IA que una consultora pequeña puede ejecutar; dudoso: falta información para decidir"
+    },
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "desarrollo_web",
+        "software_a_medida",
+        "mantenimiento_software",
+        "saas_o_licencias",
+        "inteligencia_artificial",
+        "datos_y_analitica",
+        "infraestructura_ti",
+        "no_ti"
+      ]
+    },
+    "motivo": {
+      "type": "string",
+      "description": "Una frase con el motivo de la decisión"
+    }
+  },
+  "required": [
+    "decision",
+    "categoria",
+    "motivo"
+  ],
+  "additionalProperties": false,
+  "$comment": "Generado desde src/contrato (v0.6.0). No editar a mano."
+}
